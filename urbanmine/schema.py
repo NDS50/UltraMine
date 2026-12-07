@@ -190,6 +190,13 @@ class PriceList:
         except KeyError as exc:
             raise KeyError(f"price list has no row for tier={tier!r}, part={part!r}") from exc
 
+    def scaled(self, new: float = 1.0, used: float = 1.0, labour: float = 1.0) -> "PriceList":
+        """Copy with every price of one kind multiplied (for sensitivity analysis)."""
+        copy = PriceList.__new__(PriceList)
+        factors = {"new": new, "used": used, "labour": labour}
+        copy._rows = {k: {f: (None if v[f] is None else v[f] * factors[f]) for f in v} for k, v in self._rows.items()}
+        return copy
+
     def missing_values(self) -> list[tuple[str, str]]:
         return [k for k, v in self._rows.items() if any(x is None for x in v.values())]
 

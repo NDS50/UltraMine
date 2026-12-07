@@ -1,0 +1,27 @@
+# Risks and limitations
+
+## Project risks
+
+| Risk | Likelihood | Effect | What we do |
+|---|---|---|---|
+| Not enough phones by 10 Dec | Medium | Weak evaluation | Start with own and family phones; shop dead stock recorded in place; report the actual n |
+| Only one technician available | Medium | No inter-rater ceiling | Ask a second shop for at least 5 phones; if impossible, say so |
+| Phones cluster in one route (mostly "sell as-is") | High | Agreement looks high but means little | Sampling quotas in docs/04; report per-route counts and kappa, not only agreement |
+| Technician sees the app first | Low | Biased ground truth | Recorder collects values before opening the app |
+| Prices change between shops | High | Noisy price list | Median of 2+ shops; dates recorded; sensitivity analysis shows the effect |
+| Model loses to a baseline | Possible | Weaker story | Report it; explain why; the honest result still scores on scientific thought |
+| Demo fails at the venue | Low | Lost marks | Offline app, screenshots, screen recording, USB backup |
+| Identification marks left on slides | Low | Disqualification risk (Guideline 20) | Checklist in docs/10; second member checks |
+| Category not confirmed | Medium | Wrong track | Ask the coordinator before the round |
+
+## Limitations of the method
+
+- **Small sample from one city.** Results are a feasibility study and may not hold elsewhere.
+- **Technicians as ground truth.** Technicians disagree; their values are estimates, not sale prices. Agreement is read against technician–technician agreement.
+- **Tiered prices.** Parts are priced by tier (budget, mid, premium), not by model.
+- **Board faults.** A confirmed board fault makes repair infeasible; board-level repair is not modelled.
+- **Failed repairs** fall back to the recycling value; in reality some parts could still be sold, so repair is valued conservatively.
+- **Uncertainty bands** are set by judgement (±20 % prices, ±0.10 probabilities), not estimated from data; the sensitivity analysis shows how much this matters.
+- **No environmental accounting.** The model reports money only.
+- **No photo grading.** Screen condition is entered by a person.
+- **Placeholder settings** in `config/params.json` and `data/price_list_placeholder.csv` are not local data; they must be replaced before any result is reported.

@@ -69,6 +69,15 @@ Accessed 4–7 December 2026. The note after each source says what it supports i
 45. Baldé, C.P. et al., *Global E-waste Monitor 2017*, Chapter 9 "Urban Mining of E-waste," ITU/UNU/ISWA. https://www.itu.int/en/ITU-D/Climate-Change/Documents/GEM%202017/Global-E-waste%20Monitor%202017%20-%20Chapter%209.pdf Supports the low raw-material value per phone.
 46. US Geological Survey, Fact Sheet 2006-3097, *Recycled cell phones: a treasure trove of valuable metals* (archived copy). https://webarchive.library.unt.edu/web/20081105202032/http:/pubs.usgs.gov/fs/2006/3097/fs2006-3097.pdf Supports metal content per phone.
 
+## Added for the full repository
+
+47. Baldé, C.P. et al., *The Global E-waste Monitor 2024*, ITU and UNITAR. https://ewastemonitor.info/the-global-e-waste-monitor-2024/ Supports the 62 million tonnes generated in 2022 and the 22.3 % documented as formally collected and recycled.
+48. Blancco, *Mobile buy-back and trade-in* (product brief). https://www.blancco.com/wp-content/uploads/2021/08/blancco_mobile-buy-back_trade-in.pdf Supports commercial valuation from functional tests and cosmetic grading.
+49. NSYS Group, *NSYS Buyback*. https://nsysgroup.com/products/nsys-buyback Supports white-label trade-in apps with 60+ diagnostic tests.
+50. Phonecheck, *Buyback*. https://www.phonecheck.com/hi/industries/buyback Supports 80+ point diagnostics at trade-in intake.
+51. Pathak, S. and Fatorachian, H. (2026), "Operations Research-Based Formalisation and Design of Sustainable Reverse Logistics for E-Waste Supply Chains," *Business Strategy and the Environment*. https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Operations-Research-Based-Formalisation-and-Design-of/991120791802346 Supports OR-based selection of repair, reuse and cannibalisation routes.
+52. SellCell, "Should you repair your smartphone before trade-in?" https://www.sellcell.com/blog/?p=17004 Supports the finding that screen repair before trade-in lost money on average.
+
 ## Still to add from field work
 
 - Local technician quotes, part prices and recycler rates collected in Chhatrapati Sambhajinagar (the project's primary data). Record shop codes and dates; do not record personal names without consent.

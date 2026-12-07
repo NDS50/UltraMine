@@ -207,3 +207,85 @@ def test_report_card_and_batch():
     table, cards = batch(frame, PRICES, PARAMS)
     assert len(table) == 3 and cards.count("## ") == 3
     assert {"route", "confidence", "low_confidence"} <= set(table.columns)
+
+
+# ---- statistics, splits, sensitivity, timing, inter-rater ------------------
+
+def test_exact_tests_match_hand_values():
+    from urbanmine.stats import binom_two_sided, mcnemar_exact, sign_test
+
+    assert binom_two_sided(0, 6) == pytest.approx(2 / 64)
+    assert binom_two_sided(3, 6) == 1.0
+    res = mcnemar_exact(["a"] * 6, ["a"] * 6, ["b"] * 6)
+    assert res["a_right_b_wrong"] == 6 and res["p_value"] == pytest.approx(2 / 64)
+    st = sign_test([1, 1, 5, 2], [2, 2, 3, 2])
+    assert (st["a_smaller_error"], st["b_smaller_error"], st["ties"]) == (2, 1, 1)
+
+
+def test_bootstrap_interval_contains_point_estimate():
+    from urbanmine.stats import agreement_ci
+
+    truth = ["asis"] * 10 + ["repair"] * 10
+    pred = ["asis"] * 15 + ["parts"] * 5
+    lo, hi = agreement_ci(truth, pred)
+    assert lo <= 0.5 <= hi and 0 <= lo < hi <= 1
+
+
+def test_splits_are_stratified_reproducible_and_never_overwritten():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from assign_splits import assign
+
+    frame = pd.DataFrame({"device_id": [f"D{i}" for i in range(12)],
+                          "launch_price_inr": [9000] * 6 + [40000] * 6, "split": [""] * 12})
+    a, b = assign(frame), assign(frame)
+    assert a["split"].tolist() == b["split"].tolist()
+    assert (a[a["launch_price_inr"] == 9000]["split"] == "test").sum() == 2
+    fixed = a.copy()
+    fixed.loc[0, "split"] = "dev" if a.loc[0, "split"] == "test" else "test"
+    assert assign(fixed)["split"].tolist() == fixed["split"].tolist()
+
+
+def test_sensitivity_reports_every_input_both_ways():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from sensitivity import run
+
+    devices = [Device.from_row(r) for _, r in _synthetic_frame().head(8).iterrows()]
+    table = run(devices, PRICES, PARAMS, 0.2)
+    assert set(table["direction"]) == {"down", "up"} and len(table) == 2 * 10
+    assert (table["route_flips"] <= 8).all()
+
+
+def test_price_list_scaling_leaves_original_untouched():
+    scaled = PRICES.scaled(used=2.0)
+    assert scaled.get("mid", "screen")["used"] == 2 * PRICES.get("mid", "screen")["used"]
+    assert scaled.get("mid", "screen")["new"] == PRICES.get("mid", "screen")["new"]
+
+
+def test_timing_summary_pairs_methods():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from timing_summary import summarise
+
+    frame = pd.DataFrame({"device_id": ["D1", "D1", "D2", "D2"], "operator_code": ["O1"] * 4,
+                          "method": ["manual", "urbanmine", "manual", "urbanmine"], "seconds": [300, 60, 200, 80]})
+    out = summarise(frame)
+    assert out["paired"]["pairs"] == 2 and out["paired"]["median_saving_s"] == 180
+
+
+def test_inter_rater_uses_devices_with_two_technicians():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from inter_rater import inter_rater
+
+    base = _synthetic_frame().head(3).copy()
+    second = base.head(2).copy()
+    second["technician_code"] = "T2"
+    second.loc[second.index[0], "tech_route"] = "parts"
+    out = inter_rater(pd.concat([base, second], ignore_index=True))
+    assert out["devices_with_two_opinions"] == 2 and out["route_agreement"] == 0.5
+
+
+def test_evaluate_keeps_one_row_per_device():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from evaluate import primary_rows
+
+    frame = pd.concat([_synthetic_frame().head(2)] * 2, ignore_index=True)
+    assert len(primary_rows(frame)) == 2
