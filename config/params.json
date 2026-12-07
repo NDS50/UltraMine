@@ -1,0 +1,40 @@
+{
+  "_note": "Starting values for the first prototype run. Every value here is a placeholder to be replaced or calibrated from Aurangabad field data (dev split) before any result is reported.",
+  "handling_cost_inr": 50,
+  "dismantling_labour_inr": 150,
+  "repaired_value_factor": 0.85,
+  "parts_yield": 0.85,
+  "untested_parts_yield": 0.5,
+  "water_damage_parts_yield": 0.5,
+  "battery_replace_below_pct": 80,
+  "recycle_rate_inr_per_kg": 300,
+  "asis_discount": {
+    "cracked_glass": 0.25,
+    "display_dead": 0.45,
+    "battery_worn": 0.10,
+    "no_power": 0.55,
+    "charging_port": 0.12,
+    "camera": 0.15,
+    "speaker_mic": 0.08,
+    "back_panel": 0.08,
+    "water_damage": 0.50,
+    "board_fault": 0.75
+  },
+  "repair_success": {
+    "screen": 0.95,
+    "battery": 0.97,
+    "charging_port": 0.92,
+    "back_panel": 0.98,
+    "camera": 0.90,
+    "speaker_mic": 0.90,
+    "no_power_unknown_cause": 0.60,
+    "water_damage_factor": 0.50
+  },
+  "uncertainty": {
+    "price_spread": 0.20,
+    "prob_spread": 0.10,
+    "n_samples": 2000,
+    "seed": 7
+  },
+  "min_confidence": 0.60
+}

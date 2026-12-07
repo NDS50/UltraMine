@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+results/
+config/params_calibrated.json
+# real field data stays local until the team decides to share it
+data/devices.csv
+data/price_list.csv
+data/recyclers.csv
