@@ -99,6 +99,12 @@ EN = {
     "print_heading": "Hand it to the customer",
     "print_html": "Download printable slip",
     "print_md": "Download as text",
+    "slip_phone": "Phone",
+    "slip_unnamed": "Unnamed phone",
+    "slip_cols": ("Route", "Low", "Likely", "High", "Wins in"),
+    "slip_runs": "{n} of 100",
+    "slip_not_possible": "not possible",
+    "slip_placeholder": "PLACEHOLDER PRICES: not real quotes. Do not hand this to a customer.",
 
     "error_heading": "This phone can't be priced yet",
     "error_fix": "Fill the missing price in the price list, or change the phone details, and the result will appear.",
