@@ -1,0 +1,222 @@
+/* UrbanMine counter slip. Direction: the shop bill-book of docs/explainer.html.
+   Blue ink = the recommended route. Red stamp = too close to call.
+   Fonts are served from ./static (offline rule), never a CDN. */
+
+@font-face{font-family:"Rozha";src:url("app/static/fonts/Rozha-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Rozha";src:url("app/static/fonts/Rozha-400-devanagari.woff2") format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:swap}
+@font-face{font-family:"Mukta";src:url("app/static/fonts/Mukta-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mukta";src:url("app/static/fonts/Mukta-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Mukta";src:url("app/static/fonts/Mukta-400-devanagari.woff2") format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("app/static/fonts/CourierPrime-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("app/static/fonts/CourierPrime-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --paper:#f5efe0;
+  --paper-deep:#ece3cc;
+  --rule:#cfdbe9;
+  --margin:#c6463c;
+  --ink:#2e3282;
+  --ink-soft:#4a4f9c;
+  --stamp:#b0271d;
+  --text:#211f1a;
+  --pencil:#4a473f;
+  --line:#2e328240;
+  --hand:"Courier Prime",ui-monospace,monospace;
+  --display:"Rozha",Georgia,serif;
+  --body:"Mukta",system-ui,sans-serif;
+}
+
+/* ---------- page: ruled paper with a red margin ---------- */
+.stApp{
+  background:
+    linear-gradient(90deg,transparent 0 30px,var(--margin) 30px 31px,transparent 31px 34px,var(--margin) 34px 35px,transparent 35px),
+    repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px),
+    var(--paper);
+  color:var(--text);
+}
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp button, .stApp textarea{font-family:var(--body)}
+.stApp p, .stApp li{font-size:1.08rem;line-height:1.55}
+header[data-testid="stHeader"]{background:transparent}
+.block-container{padding-top:1.6rem;padding-bottom:3rem;max-width:1320px;padding-left:3.4rem}
+@media (max-width:640px){
+  .stApp{background:repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px),var(--paper)}
+  .block-container{padding-left:1rem;padding-right:1rem}
+}
+
+h1,h2,h3{font-family:var(--display)!important;font-weight:400!important;color:var(--ink)!important;letter-spacing:-.01em}
+h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!important}
+
+::selection{background:#eee1ab}
+:focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px}
+
+/* custom scrollbar, pencil grey on paper */
+*{scrollbar-width:thin;scrollbar-color:#9c9480 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#b4ab94;border-radius:0;border:2px solid var(--paper)}
+
+/* ---------- masthead ---------- */
+.um-mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
+  border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:6px}
+.um-mast h1{font-size:4.2rem!important;line-height:.88!important;margin:0!important;padding:0!important}
+.um-mast p{font-family:var(--body);font-size:1.15rem;color:var(--pencil);max-width:34ch;margin:0;text-align:right}
+@media (max-width:640px){.um-mast h1{font-size:3rem!important}.um-mast p{text-align:left}}
+
+/* ---------- placeholder banner: impossible to miss, never alarming in red ---------- */
+.um-banner{border:2px dashed var(--text);background:repeating-linear-gradient(135deg,#eee1ab 0 14px,#f3e9bf 14px 28px);
+  padding:10px 16px;font-weight:700;font-size:1.05rem;margin:10px 0 4px}
+.um-banner b{font-family:var(--hand);font-size:1.15rem;margin-right:8px;border:2px solid var(--text);padding:0 6px}
+
+/* section labels written like bill-book field names */
+.stApp .um-label{font-family:var(--display);font-size:1.7rem;color:var(--ink);margin:18px 0 0;line-height:1.1}
+.stApp .um-help{color:var(--pencil);font-size:1.02rem;margin:0 0 8px}
+
+/* ---------- inputs: written-in fields ---------- */
+.stTextInput input, .stNumberInput input{
+  background:transparent!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;
+  font-family:var(--hand)!important;font-size:1.2rem!important;font-weight:700;color:var(--ink)!important;padding-left:2px!important}
+.stTextInput [data-baseweb="input"], .stNumberInput [data-baseweb="input"]{background:transparent!important;border:0!important;border-radius:0!important}
+.stNumberInput button{background:transparent!important;color:var(--ink)!important;border:0!important}
+.stNumberInput button:hover{background:var(--paper-deep)!important}
+[data-testid="stWidgetLabel"] p{font-size:1rem!important;color:var(--pencil)!important;font-weight:400}
+
+/* segmented controls and pills: quick taps, square like rubber-stamp blocks */
+[data-testid="stButtonGroup"] > div[role]{flex-wrap:wrap;gap:6px}
+[data-testid="stButtonGroup"] button{
+  border-radius:2px!important;border:1.5px solid var(--ink)!important;background:var(--paper)!important;color:var(--ink)!important;
+  font-size:1.02rem!important;min-height:2.6rem;transition:background .12s ease, transform .08s ease}
+[data-testid="stButtonGroup"] button:hover{background:var(--paper-deep)!important}
+[data-testid="stButtonGroup"] button:active{transform:translateY(1px)}
+/* selected: filled ink plus a tick, so it still reads in black-and-white and without colour */
+[data-testid="stButtonGroup"] button[data-selected="true"]{background:var(--ink)!important;color:var(--paper)!important}
+[data-testid="stButtonGroup"] button[data-selected="true"] p{color:var(--paper)!important}
+[data-testid="stButtonGroup"] button[data-selected="true"] p::before{content:"✓ ";font-weight:700}
+
+/* the repair channel choice is the finding we lead with: make it big */
+.st-key-channel [data-testid="stButtonGroup"] > div[role]{flex-wrap:wrap;gap:6px}
+[data-testid="stButtonGroup"] button{min-height:3.3rem;font-size:1.2rem!important;padding:0 1.2rem!important}
+
+/* slider in ink */
+.stSlider [role="slider"]{background:var(--ink)!important;border-radius:0!important;box-shadow:none!important}
+
+/* plain buttons: ruled tickets */
+.stButton button, .stDownloadButton button{
+  border-radius:2px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;
+  transition:background .12s ease, color .12s ease}
+.stButton button:hover, .stDownloadButton button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stButton button:hover p, .stDownloadButton button:hover p{color:var(--paper)}
+.st-key-demos .stButton button{width:100%;text-align:left;justify-content:flex-start;min-height:4.1rem;
+  font-weight:400;border-style:dashed;background:#fbf7ec}
+.st-key-demos .stButton button:hover{background:var(--paper-deep);color:var(--ink);border-style:solid}
+.st-key-demos .stButton button:hover p{color:var(--ink)}
+.stApp .st-key-demos .stButton button p{font-size:.98rem;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
+.st-key-demos .stButton button strong{font-family:var(--hand);font-size:1.05rem}
+
+/* tabs as index tabs on a register */
+.stTabs [role="tablist"]{gap:4px;border-bottom:2px solid var(--ink)}
+.stTabs [data-testid="stTab"]{background:var(--paper-deep);border:1.5px solid var(--ink);border-bottom:0;padding:6px 18px;border-radius:0;margin-bottom:-2px}
+.stApp .stTabs [data-testid="stTab"] p{font-family:var(--display);font-size:1.35rem;color:var(--ink)}
+.stTabs [data-testid="stTab"][aria-selected="true"]{background:var(--paper);border-bottom:2px solid var(--paper)}
+.stTabs [data-testid="stTab"]::after, .stTabs [data-testid="stTab"]::before{display:none}
+
+/* expanders, toggles */
+.stApp .st-key-compare p{font-size:1.3rem;font-weight:700;color:var(--ink)}
+.st-key-compare{border-top:3px double var(--ink);padding-top:14px}
+[data-testid="stExpander"] details{border:1.5px solid var(--ink);border-radius:0;background:#fbf7ec}
+[data-testid="stExpander"] summary p{font-family:var(--display);font-size:1.25rem;color:var(--ink)}
+
+/* ---------- the verdict ---------- */
+.um-verdict{position:relative;padding:18px 22px 20px;margin:6px 0 4px;background:#fbf7ec}
+.um-verdict.ok{border:4px double var(--ink)}
+.um-verdict.close{border:4px solid var(--stamp);
+  background:repeating-linear-gradient(135deg,#fbf7ec 0 12px,#f6e4dd 12px 14px)}
+.um-verdict .kicker{font-family:var(--hand);font-weight:700;font-size:1.2rem;color:var(--ink);margin:0}
+.um-verdict.close .stampline{display:inline-block;font-family:var(--hand);font-weight:700;font-size:clamp(1.35rem,2.4vw,1.9rem);
+  color:var(--stamp);border:3px solid var(--stamp);padding:4px 12px;transform:rotate(-1.5deg);margin:0 0 10px;
+  background:#fbf7ec;line-height:1.2}
+.um-verdict .route{font-family:var(--display);font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;color:var(--ink);margin:6px 0 10px}
+.um-verdict.close .route{color:var(--text)}
+.um-verdict .value{font-family:var(--display);font-size:clamp(3rem,6.6vw,5.4rem);line-height:.95;color:var(--ink);margin:2px 0}
+.um-verdict.close .value{color:var(--text)}
+.um-verdict .cap{font-size:1.05rem;color:var(--pencil);margin:0}
+.um-verdict .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;border-top:1px dotted #8a8470;padding-top:8px;font-size:1.08rem}
+.um-verdict .facts span{white-space:nowrap}
+.um-verdict .facts b{font-family:var(--hand)}
+.um-verdict.ok .seal{position:absolute;right:18px;top:16px;width:88px;height:88px;border-radius:50%;border:3px solid var(--ink);
+  box-shadow:inset 0 0 0 4px #fbf7ec,inset 0 0 0 6px var(--ink);display:flex;align-items:center;justify-content:center;
+  text-align:center;font-family:var(--hand);font-weight:700;font-size:.78rem;color:var(--ink);transform:rotate(-12deg);
+  opacity:.85;line-height:1.1}
+@media (max-width:640px){.um-verdict.ok .seal{display:none}}
+
+/* ---------- range chart: one scale, four routes ---------- */
+.um-ranges{margin:4px 0 4px}
+.um-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px;align-items:center;
+  padding:12px 0;border-bottom:1px dotted #8a8470}
+.um-row .name{font-weight:700;font-size:1.12rem;line-height:1.15}
+.um-row .tag{display:inline-block;font-family:var(--hand);font-weight:700;font-size:.82rem;margin-top:3px;padding:0 5px;border:1.5px solid currentColor}
+.um-row.best .tag{color:var(--ink)}
+.um-row.lean .tag{color:var(--stamp)}
+.um-row .sub{display:block;font-size:.92rem;color:var(--pencil);font-weight:400}
+.um-track{position:relative;height:46px;margin-top:14px}
+.um-zero{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--pencil)}
+.um-bar{position:absolute;top:13px;height:20px;border:1.5px solid var(--ink-soft);background:#dcdcef}
+.um-row.best .um-bar{background:var(--ink);border-color:var(--ink)}
+.um-row.lean .um-bar{background:repeating-linear-gradient(135deg,var(--stamp) 0 5px,#f6e4dd 5px 9px);border-color:var(--stamp)}
+.um-mark{position:absolute;top:4px;height:38px;width:0;border-left:3px solid var(--text)}
+.um-row.best .um-mark{border-color:#e9c23a}
+.um-likely{position:absolute;top:-2px;font-family:var(--hand);font-weight:700;font-size:1.25rem;color:var(--text);white-space:nowrap;
+  background:#fbf7ecdd;padding:0 4px;transform:translateY(-55%)}
+.um-ends{display:flex;justify-content:space-between;font-family:var(--hand);font-size:.92rem;color:var(--pencil);grid-column:2}
+.um-row.none .um-track{display:flex;align-items:center;font-style:italic;color:var(--pencil);font-size:1.05rem;
+  background:repeating-linear-gradient(135deg,transparent 0 8px,#00000010 8px 9px);padding-left:12px}
+@media (max-width:640px){
+  .um-row{grid-template-columns:1fr}
+  .um-ends{grid-column:1}
+}
+.um-foot{font-size:.9rem!important;color:var(--pencil);margin-top:8px}
+
+/* ---------- why / notes ---------- */
+.um-why{margin:0;padding:0;list-style:none;counter-reset:w}
+.um-why li{position:relative;padding:6px 0 6px 30px;border-bottom:1px dotted #8a847088;font-size:1.1rem}
+.um-why li::before{content:"✓";position:absolute;left:4px;top:5px;font-family:var(--hand);font-weight:700;color:var(--ink)}
+.um-notes{margin:12px 0 0;padding:10px 14px;border-left:3px solid #9c9480;background:#f9f4e6;color:var(--pencil);font-size:.98rem}
+.um-notes p{margin:2px 0;font-size:.98rem!important}
+
+/* ---------- channel comparison: three carbon copies ---------- */
+.um-copies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.um-copy{border:1.5px solid var(--ink);background:#fbf7ec;padding:12px 14px 14px;position:relative}
+.um-copy.current{border-width:3px}
+.um-copy h4{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--ink);margin:0 0 6px;line-height:1.1}
+.um-copy .r{font-weight:700;font-size:1.15rem;margin:0}
+.um-copy .v{font-family:var(--display);font-size:2.3rem;color:var(--ink);line-height:1;margin:6px 0 2px}
+.um-copy .c{font-size:.98rem;color:var(--pencil);margin:0}
+.um-copy.close{border-color:var(--stamp)}
+.um-copy.close .flag{display:inline-block;font-family:var(--hand);font-weight:700;color:var(--stamp);border:2px solid var(--stamp);
+  padding:0 6px;margin:4px 0;font-size:.95rem}
+.um-copy .here{position:absolute;top:-11px;right:10px;background:var(--paper);font-family:var(--hand);font-size:.85rem;padding:0 6px;color:var(--ink)}
+@media (max-width:900px){.um-copies{grid-template-columns:1fr}}
+
+/* ---------- error / empty ---------- */
+.um-error{border:3px solid var(--stamp);padding:14px 18px;background:#fbf7ec}
+.um-error h4{font-family:var(--display);font-weight:400;color:var(--stamp);font-size:1.6rem;margin:0 0 4px}
+.um-error code{font-family:var(--hand);background:transparent;color:var(--text)}
+.um-empty{border:1.5px dashed #8a8470;padding:14px 16px;color:var(--pencil);background:#fbf7ec}
+
+/* tables */
+[data-testid="stDataFrame"]{border:1.5px solid var(--ink)}
+
+.um-footer{margin-top:40px;border-top:3px double var(--ink);padding-top:8px;font-family:var(--hand);font-size:.95rem;color:var(--pencil)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* printing straight from the browser: hide the controls, keep the slip */
+@media print{
+  .stApp{background:#fff}
+  [data-testid="stSidebar"], header[data-testid="stHeader"], .stButton, .stDownloadButton, .stTabs [data-baseweb="tab-list"]{display:none!important}
+}
+
+/* demo tickets read left to right at every width */
+.st-key-demos .stButton button > div, .st-key-demos .stButton button [data-testid="stMarkdownContainer"]{justify-content:flex-start;text-align:left;width:100%}
+@media (max-width:640px){
+  .stApp .stTabs [data-testid="stTab"] p{font-size:1.05rem}
+  .stTabs [data-testid="stTab"]{padding:6px 10px}
+}
