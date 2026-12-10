@@ -24,7 +24,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .schema import CHANNEL_LABELS, CHANNELS, ROUTES, Device, PriceList, PriceRow
+from .schema import (CHANNEL_LABELS, CHANNELS, CONDITION_LABELS, PART_LABELS, ROUTE_LABELS, ROUTES, Device,
+                     PriceList, PriceRow)
 
 REPAIR_NEED = ("new", "labour")  # price fields a repair needs
 PARTS_NEED = ("used",)  # price field the parts route needs
@@ -265,7 +266,25 @@ def recommend(d: Device, prices: PriceList, params: dict, channel: str | None = 
     return rec
 
 
+def inr(value: float) -> str:
+    """Rupees in Indian grouping, no decimals: ₹3,612, ₹1,20,000, −₹6."""
+    n = round(value)
+    digits = str(abs(n))
+    if len(digits) > 3:
+        head, groups = digits[:-3], []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        digits = ",".join(([head] if head else []) + groups + [digits[-3:]])
+    return ("−₹" if n < 0 else "₹") + digits
+
+
+def _names(keys, labels: dict) -> str:
+    return ", ".join(labels.get(k, k.replace("_", " ")) for k in keys)
+
+
 def explain(d: Device, prices: PriceList, params: dict, rec: Recommendation) -> list[str]:
+    """Plain sentences for the "why" list. Names the channel whose prices were actually used."""
     lines = []
     faults = repair_faults(d, params)
     if not repair_feasible(d):
@@ -274,22 +293,28 @@ def explain(d: Device, prices: PriceList, params: dict, rec: Recommendation) -> 
         rows = [prices.lookup(d.tier, f, rec.channel, d.brand, d.model, need=REPAIR_NEED) for f in faults]
         cost = sum(r.new + r.labour for r in rows)
         p = repair_success_probability(d, faults, params)
+        used = {r.channel for r in rows}
+        if used == {rec.channel}:
+            where = f"at {CHANNEL_LABELS[rec.channel].lower()} prices"
+        else:
+            where = (f"using local repair shop prices for part of it, because no "
+                     f"{CHANNEL_LABELS[rec.channel].lower()} price is on file")
         lines.append(
-            f"Repair needs {', '.join(faults)} (parts + labour INR {cost:,.0f} at "
-            f"{CHANNEL_LABELS[rec.channel].lower()}); estimated success chance {p:.0%}."
+            f"Repair needs {_names(faults, PART_LABELS)}: parts and labour {inr(cost)}, {where}. "
+            f"Chance the repair works: {p:.0%}."
         )
     else:
         lines.append("Repair not applicable: no faults found, so the phone sells as working (see as-is).")
     cond = asis_conditions(d, params)
     if cond:
-        lines.append(f"As-is price reduced for: {', '.join(cond)}.")
+        lines.append(f"Selling as-is, buyers knock money off for: {_names(cond, CONDITION_LABELS)}.")
     harvest = harvestable_parts(d, params)
     if harvest:
-        lines.append(f"Recoverable parts: {', '.join(harvest)}.")
-    lines.append(f"Recycling value based on {d.weight_g:.0f} g at INR {params['recycle_rate_inr_per_kg']}/kg.")
+        lines.append(f"Parts that still work and can be sold: {_names(harvest, PART_LABELS)}.")
+    lines.append(f"Recycling is paid by weight: {d.weight_g:.0f} g at {inr(params['recycle_rate_inr_per_kg'])}/kg.")
     if rec.uncertain:
         lines.append(
-            f"Low confidence: {rec.best} wins in only {rec.confidence:.0%} of simulations. "
+            f"Low confidence: {ROUTE_LABELS[rec.best].lower()} wins in only {rec.confidence:.0%} of simulations. "
             "Ask a technician before acting."
         )
     lines.extend(f"Price note: {w}" for w in rec.warnings)
@@ -325,12 +350,12 @@ def price_warnings(rows: dict, channel: str, prices: PriceList, params: dict,
     notes = []
     other_channel = sorted({p for (purpose, p), r in rows.items() if purpose == "repair" and r.channel != channel})
     if other_channel:
-        notes.append(f"no {CHANNEL_LABELS[channel].lower()} price for {', '.join(other_channel)}; "
+        notes.append(f"no {CHANNEL_LABELS[channel].lower()} price for {_names(other_channel, PART_LABELS)}; "
                      "local shop price used instead.")
     if prices.has_model_rows:
         tier_only = sorted({p for (purpose, p), r in rows.items() if purpose == "repair" and r.level == "tier"})
         if tier_only:
-            notes.append(f"no price for this exact model for {', '.join(tier_only)}; tier average used.")
+            notes.append(f"no price for this exact model for {_names(tier_only, PART_LABELS)}; tier average used.")
     undated, old = set(), set()
     for (_, part), r in rows.items():
         when = _parse_date(r.quote_date)
@@ -339,9 +364,9 @@ def price_warnings(rows: dict, channel: str, prices: PriceList, params: dict,
         elif (today - when).days > max_age:
             old.add(part)
     if undated:
-        notes.append(f"no quote date for {', '.join(sorted(undated))}.")
+        notes.append(f"no quote date for {_names(sorted(undated), PART_LABELS)}.")
     if old:
-        notes.append(f"quotes older than {max_age} days for {', '.join(sorted(old))}; refresh them.")
+        notes.append(f"quotes older than {max_age} days for {_names(sorted(old), PART_LABELS)}; refresh them.")
     return notes
 
 

@@ -1,6 +1,6 @@
 """Every piece of screen text in one place, so Marathi and Hindi can be added later.
 
-Wording follows ReValtrix/FRONTEND_GUIDE.md section 6: written for a shop owner,
+Wording follows docs/FRONTEND_GUIDE.md section 6: written for a shop owner,
 statistical terms only in footnotes.
 """
 
@@ -11,8 +11,9 @@ EN = {
     "tagline": "One damaged phone, four ways to turn it into money. Which leaves the most in your hand?",
 
     "placeholder_banner": (
-        "Placeholder prices loaded. These part prices are made up for testing and are not real quotes. "
-        "Put the field price list at data/price_list.csv before showing any result."
+        "Local shop prices are placeholders, made up for testing. Brand service-centre and repair-chain "
+        "prices are the published ones from 8 Dec 2026. Put the field price list at data/price_list.csv "
+        "before showing any result as real."
     ),
 
     "tab_check": "Check a phone",
@@ -126,6 +127,12 @@ EN = {
     "status_undated": "No date",
     "tier_word": "{tier} tier",
 
+    "assume_heading": "Assumption: what buyers knock off for each fault",
+    "assume_help": "Not measured yet. These are placeholders until the shop survey gives real numbers, and "
+                   "for a cracked screen the best route can change between 25% and 50%. Move a slider and "
+                   "the same model runs again with your value.",
+    "assume_slider": "Buyers knock off for {fault}",
+    "assume_changed": "Using your values, not the placeholders. Say so if you show this result.",
     "footer": "UrbanMine. A transparent cost model: every number on this screen comes from the same model as the report card.",
 }
 

@@ -45,7 +45,7 @@ Compared against B1 (fifty-percent repair rule), B2 (questionnaire buyback price
 
 ```bash
 pip install -r requirements.txt
-make test              # 42 tests
+make test              # 47 tests (model and screen)
 make demo              # Streamlit app, works offline
 make synthetic-check   # whole pipeline on invented data (results meaningless)
 make cards             # print the 20 scenario cards for technicians
@@ -98,6 +98,7 @@ scripts/
 config/params.json             starting settings (placeholders)
 data/                          templates, placeholder prices, synthetic sample, scenario cards
 data/reference/                published brand, chain and scrap prices (8 Dec 2026)
+data/price_list_reference.csv  those prices as price-list rows (the app adds them until real prices exist)
 docs/                          everything the competition asks for (see Contents)
 tests/test_model.py            unit tests
 .github/workflows/tests.yml    runs the tests on every push

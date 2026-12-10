@@ -2,13 +2,14 @@
 
 Run locally (works offline):   streamlit run app.py
 
-Front-end brief: ReValtrix/FRONTEND_GUIDE.md. Screen text lives in ui/text.py,
+Front-end brief: docs/FRONTEND_GUIDE.md. Screen text lives in ui/text.py,
 styles in ui/style.css, fonts in static/fonts. Every value shown comes from
 recommend(); this file only collects the phone and lays out the answer.
 """
 
 from __future__ import annotations
 
+import copy
 from datetime import date
 from pathlib import Path
 
@@ -19,11 +20,13 @@ from ui import render
 from ui.text import T
 from urbanmine import Device, PriceList, load_params, recommend
 from urbanmine.recyclers import load_recyclers
-from urbanmine.schema import CHANNEL_LABELS, CHANNELS
+from urbanmine.model import asis_conditions
+from urbanmine.schema import CHANNEL_LABELS, CHANNELS, CONDITION_LABELS
 
 ROOT = Path(__file__).resolve().parent
 REAL_PRICES = ROOT / "data" / "price_list.csv"
 PLACEHOLDER_PRICES = ROOT / "data" / "price_list_placeholder.csv"
+REFERENCE_PRICES = ROOT / "data" / "price_list_reference.csv"  # published brand and chain prices
 CALIBRATED = ROOT / "config" / "params_calibrated.json"
 DEMO_CASES = ROOT / "data" / "demo_cases.csv"
 RECYCLERS = ROOT / "data" / "recyclers.csv"
@@ -40,11 +43,27 @@ st.markdown(f"<style>{(ROOT / 'ui' / 'style.css').read_text(encoding='utf-8')}</
 for key, value in DEFAULTS.items():
     st.session_state.setdefault(key, value)
 
-prices_path = REAL_PRICES if REAL_PRICES.exists() else PLACEHOLDER_PRICES
+# Real field prices win. Until they exist, the made-up local prices are combined with the
+# published service-centre and repair-chain prices, so the channel choice has real numbers behind it.
+if REAL_PRICES.exists():
+    price_files = [REAL_PRICES]
+else:
+    price_files = [PLACEHOLDER_PRICES] + ([REFERENCE_PRICES] if REFERENCE_PRICES.exists() else [])
+placeholder = not REAL_PRICES.exists()
+price_frame = pd.concat([pd.read_csv(f) for f in price_files], ignore_index=True)
+prices = PriceList(price_frame)
 params_path = CALIBRATED if CALIBRATED.exists() else ROOT / "config" / "params.json"
-placeholder = prices_path == PLACEHOLDER_PRICES
-prices = PriceList.from_csv(prices_path)
-params = load_params(params_path)
+base_params = load_params(params_path)
+# As-is discounts still to be measured by the shop survey can be changed on screen (see below).
+discounts_measured = "_asis_survey" in base_params
+
+
+def keep_choice(key: str, fallback: str) -> None:
+    """Single-choice buttons: clicking the selected one again keeps it selected instead of clearing it."""
+    last = f"_last_{key}"
+    if st.session_state.get(key) is None:
+        st.session_state[key] = st.session_state.get(last, fallback)
+    st.session_state[last] = st.session_state[key]
 
 
 def load_case(row: dict) -> None:
@@ -53,6 +72,8 @@ def load_case(row: dict) -> None:
         return str(row[field]).strip().lower() == "no"
 
     battery = row["battery_health_pct"]
+    for key in [k for k in st.session_state if str(k).startswith("disc_")]:
+        del st.session_state[key]  # each saved phone starts from the placeholder discounts
     st.session_state.update({
         "brand": row["brand"], "model": row["model"], "age": int(row["age_months"]),
         "launch": int(row["launch_price_inr"]), "working": int(row["working_used_price_inr"]),
@@ -91,7 +112,8 @@ with check_tab:
 
     label(T["channel_heading"], T["channel_help"])
     channel = st.segmented_control(T["channel_heading"], CHANNELS, format_func=CHANNEL_LABELS.get,
-                                   key="channel", label_visibility="collapsed") or "local"
+                                   key="channel", label_visibility="collapsed",
+                                   on_change=keep_choice, args=("channel", "local")) or "local"
 
     inputs, answer = st.columns([5, 7], gap="large")
 
@@ -110,11 +132,11 @@ with check_tab:
 
         label(T["checks_heading"], T["checks_help"])
         screen = st.segmented_control(T["screen"], list(T["screen_options"]), format_func=T["screen_options"].get,
-                                      key="screen") or "ok"
+                                      key="screen", on_change=keep_choice, args=("screen", "ok")) or "ok"
         faults = st.pills(T["faults"], list(T["fault_options"]), format_func=T["fault_options"].get,
                           selection_mode="multi", key="faults") or []
         board = st.segmented_control(T["board"], list(T["board_options"]), format_func=T["board_options"].get,
-                                     key="board") or "no"
+                                     key="board", on_change=keep_choice, args=("board", "no")) or "no"
         powers_on = "no_power" not in faults
         battery = st.slider(T["battery"], 0, 100, key="battery", disabled=not powers_on,
                             help=None if powers_on else T["battery_off"])
@@ -130,6 +152,23 @@ with check_tab:
         "back_panel_damaged": yes("back" in faults), "water_damage": yes("water" in faults),
         "board_fault": board, "weight_g": weight, "repair_channel": channel,
     })
+
+    # ---------- the one unmeasured input the answer depends on most ----------
+    params = copy.deepcopy(base_params)
+    conditions = asis_conditions(device, params)
+    if conditions and not discounts_measured:
+        with inputs:
+            with st.expander(T["assume_heading"], expanded=False):
+                st.markdown(f'<p class="um-help">{T["assume_help"]}</p>', unsafe_allow_html=True)
+                for cond in conditions:
+                    key = f"disc_{cond}"
+                    st.session_state.setdefault(key, round(base_params["asis_discount"][cond] * 100))
+                    pct = st.slider(T["assume_slider"].format(fault=CONDITION_LABELS.get(cond, cond)),
+                                    0, 90, step=5, key=key, format="%d%%")
+                    params["asis_discount"][cond] = pct / 100
+                changed = any(params["asis_discount"][c] != base_params["asis_discount"][c] for c in conditions)
+                if changed:
+                    st.markdown(f'<p class="um-help"><b>{T["assume_changed"]}</b></p>', unsafe_allow_html=True)
 
     # ---------- the answer ----------
     with answer:
@@ -180,10 +219,11 @@ with check_tab:
                 st.markdown(render.panel("notes", T["compare_same"]), unsafe_allow_html=True)
 
 with prices_tab:
-    label(T["prices_heading"], T["prices_file"].format(file=prices_path.name, params=Path(params_path).name))
-    raw = pd.read_csv(prices_path)
+    label(T["prices_heading"], T["prices_file"].format(file=" + ".join(f.name for f in price_files),
+                                                       params=Path(params_path).name))
+    raw = price_frame.copy()
     raw = raw.reindex(columns=[*raw.columns, *[c for c in ("channel", "brand", "model") if c not in raw.columns]])
-    max_age = params.get("stale_after_days", 180)
+    max_age = base_params.get("stale_after_days", 180)
     dates = pd.to_datetime(raw["quote_date"], errors="coerce")
     age_days = (pd.Timestamp(date.today()) - dates).dt.days
     status = pd.Series(T["status_ok"], index=raw.index)
