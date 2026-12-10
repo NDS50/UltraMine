@@ -39,6 +39,27 @@ Where to find phones: the team's and families' old phones; classmates (with cons
 
 For every tier and part (screen, battery, charging_port, back_panel, camera, speaker_mic, board): the new part cost, used part resale price and labour charge, with a shop code and date. Ask at least two shops and record the median. Fill `price_list` in the sheet or `data/price_list.csv`.
 
+Where a shop quotes for a specific model, add a row with `brand` and `model` filled; it is used ahead of the tier price for that model. Mark each row's `channel`: `local` for a local shop, `service_centre` for a brand service centre. Published brand and chain prices are already in `data/reference/`; `python scripts/reference_to_price_list.py` turns them into rows to append. At the service centre, ask for the labour charge (Samsung and Xiaomi do not publish it) and whether Xiaomi's "LCD module" price is for the AMOLED screen.
+
+## As-is discount survey
+
+The answer for a damaged phone depends most on how much buyers knock off for each fault. At every shop, for one or two common models, ask:
+
+1. "What would you pay for this phone, working, in good condition?"
+2. "And with only this fault?" (cracked glass first; then dead display, worn battery, faulty charging port, faulty camera if time allows)
+
+Record one row per shop, model and fault in `data/asis_survey.csv` (template `data/asis_survey_template.csv`; delete the example row). `scripts/calibrate.py --asis-survey data/asis_survey.csv` uses the median per fault when at least three answers exist.
+
+## Scenario cards
+
+Alongside real phones, every technician rates the same 20 written cases in `data/scenario_cards.csv`. Before printing, fill `working_used_price_inr` (and `weight_g` if known) for each card from the price survey, so that all technicians see the same numbers.
+
+1. `python scripts/make_cards.py print` writes `results/cards/cards.html` (print one set per technician) and an empty `rating_sheet.csv`.
+2. Each technician rates the cards alone, without seeing the tool's answer or another technician's sheet. Copy their answers into a copy of the rating sheet, one file per technician (`rating_T1.csv`, …).
+3. `python scripts/make_cards.py merge --ratings results/cards/rating_T*.csv --out data/devices_cards.csv` turns the ratings into device rows with `case_type = scenario_card`. Append them to `data/devices.csv`, then run `assign_splits.py`.
+
+Cards are reported separately from real phones (`docs/05_ANALYSIS_PLAN.md`, deviation 1).
+
 ## Recyclers
 
 Copy `data/recyclers_template.csv` to `data/recyclers.csv`. List recyclers authorised by the Maharashtra Pollution Control Board (MPCB) near the city, with their authorisation reference, quoted rate per kg for phones, and the date you checked. Only rows with an authorisation reference are used.
@@ -92,9 +113,11 @@ After the first 20 phones, run `python scripts/assign_splits.py data/devices.csv
 | technician_code | text | T1, T2 … |
 | split | dev / test | Set by `assign_splits.py` |
 | consent_given | yes/no | Rows without "yes" are dropped on load |
+| repair_channel | local / service_centre / third_party | Who would do the repair; blank means local |
+| case_type | real_phone / scenario_card | Blank means real_phone |
 | notes | text | No personal data |
 
-### price_list (one row per tier and part)
+### price_list (one row per tier and part, or per model and part)
 
 | Column | Meaning |
 |---|---|
@@ -104,7 +127,21 @@ After the first 20 phones, run `python scripts/assign_splits.py data/devices.csv
 | used_part_resale_inr | What a tested used part sells for |
 | labour_inr | Fitting charge |
 | source_shop | Shop code, e.g. S1 |
-| quote_date | YYYY-MM-DD |
+| quote_date | YYYY-MM-DD; prices older than 180 days are flagged |
+| channel | local / service_centre / third_party; blank means local |
+| brand, model | Blank for a tier row; filled for a model-specific row |
+
+Files with only the first seven columns still load: every row is then a local tier row.
+
+### asis_survey (one row per shop, model and fault)
+
+| Column | Meaning |
+|---|---|
+| shop_code, quote_date, channel | As in the price list |
+| brand, model | The phone asked about |
+| condition | cracked_glass, display_dead, battery_worn, no_power, charging_port, camera, speaker_mic, back_panel, water_damage, board_fault |
+| working_offer_inr | What the shop would pay for it working |
+| faulty_offer_inr | What the shop would pay with only this fault |
 
 ### recyclers
 

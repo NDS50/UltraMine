@@ -2,8 +2,9 @@
 DEVICES ?= data/devices.csv
 PRICES  ?= data/price_list.csv
 PARAMS  ?= config/params_calibrated.json
+SURVEY  ?= data/asis_survey.csv
 
-.PHONY: install test demo splits calibrate evaluate sensitivity figures all synthetic-check
+.PHONY: install test demo splits calibrate evaluate sensitivity figures all synthetic-check cards reference
 
 install:
 	pip install -r requirements.txt
@@ -18,7 +19,7 @@ splits:
 	python scripts/assign_splits.py $(DEVICES)
 
 calibrate:
-	python scripts/calibrate.py --devices $(DEVICES) --prices $(PRICES)
+	python scripts/calibrate.py --devices $(DEVICES) --prices $(PRICES) $(if $(wildcard $(SURVEY)),--asis-survey $(SURVEY))
 
 evaluate:
 	python scripts/evaluate.py --devices $(DEVICES) --prices $(PRICES) --params $(PARAMS) --split test
@@ -28,6 +29,14 @@ sensitivity:
 
 figures:
 	python scripts/figures.py --results results
+
+# Printable scenario cards and an empty rating sheet (results/cards/)
+cards:
+	python scripts/make_cards.py print
+
+# Published brand and chain prices as price-list rows to append to $(PRICES)
+reference:
+	python scripts/reference_to_price_list.py
 
 # Full analysis in the order fixed by docs/05_ANALYSIS_PLAN.md
 all: splits calibrate evaluate sensitivity figures

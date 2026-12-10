@@ -1,0 +1,9 @@
+brand,service,charge_inr,tax,source_url,checked_on
+vivo,Repair with part used,250.0,excluding taxes,https://www.vivo.com/in/content/labour-cost,2026-12-08
+vivo,Repair without part,150.0,excluding taxes,https://www.vivo.com/in/content/labour-cost,2026-12-08
+realme,Mobile: repair with parts consumed,350.0,excluding taxes,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,Mobile: repair without parts,150.0,excluding taxes,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,Mobile: return without repair,100.0,excluding taxes,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+Samsung,Not published for phones on the page; parts list says labour and GST are extra,,,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Apple,Included in the service fee,,may be subject to tax,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Local shops,To collect in the field,,,,

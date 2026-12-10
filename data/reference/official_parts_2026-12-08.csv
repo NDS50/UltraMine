@@ -1,0 +1,78 @@
+brand,model,approx_launch_price_inr,tier,part,part_as_listed,price_inr,gst_in_price,includes_labour,price_incl_gst_inr,source_url,checked_on
+Samsung,Galaxy A06,9999,budget,screen,Main Screen Assembly,6990,excluded,no,8248.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A06,9999,budget,back_panel,Back Glass/Cover,540,excluded,no,637.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A06,9999,budget,board,Motherboard 64 GB,5290,excluded,no,6242.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A16 5G,18999,mid,screen,Main Screen Assembly,3940,excluded,no,4649.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A16 5G,18999,mid,back_panel,Back Glass/Cover,500,excluded,no,590.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A16 5G,18999,mid,board,Motherboard 128 GB,13670,excluded,no,16130.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A16 5G,18999,mid,battery,Battery,1620,excluded,no,1911.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A26 5G,24999,mid,screen,Main Screen Assembly,4920,excluded,no,5805.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A26 5G,24999,mid,back_panel,Back Glass/Cover,770,excluded,no,908.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A26 5G,24999,mid,board,Motherboard 128 GB,19750,excluded,no,23305.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A36 5G,32999,premium,screen,Main Screen Assembly,8410,excluded,no,9923.8,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A36 5G,32999,premium,back_panel,Back Glass/Cover,1560,excluded,no,1840.8,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A36 5G,32999,premium,board,Motherboard 128 GB,9670,excluded,no,11410.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A36 5G,32999,premium,battery,Battery,1800,excluded,no,2124.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A55 5G,39999,premium,screen,Screen Component Repair: Main Screen,5400,excluded,no,6372.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A55 5G,39999,premium,back_panel,Back Glass/Cover,1180,excluded,no,1392.4,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A55 5G,39999,premium,board,Motherboard 128 GB,13200,excluded,no,15576.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A55 5G,39999,premium,battery,Battery,1790,excluded,no,2112.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A56 5G,41999,premium,screen,Screen Component Repair: Main Screen,4970,excluded,no,5864.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A56 5G,41999,premium,back_panel,Back Glass/Cover,1170,excluded,no,1380.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A56 5G,41999,premium,board,Motherboard 128 GB,14050,excluded,no,16579.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A56 5G,41999,premium,battery,Battery,1540,excluded,no,1817.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Xiaomi,Redmi 13 5G,13999,budget,board,Mother Board 6GB+128GB,6799,not stated,no,6799.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+13+5G,2026-12-08
+Xiaomi,Redmi 13 5G,13999,budget,screen,Display (LCD Module),1999,not stated,no,1999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+13+5G,2026-12-08
+Xiaomi,Redmi 13 5G,13999,budget,battery,Battery,699,not stated,no,699.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+13+5G,2026-12-08
+Xiaomi,Redmi 13 5G,13999,budget,back_panel,Back Cover,599,not stated,no,599.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+13+5G,2026-12-08
+Xiaomi,Redmi 13 5G,13999,budget,charging_port,Sub Board (PCB-SB),299,not stated,no,299.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,board,Mother Board 6GB+128GB,10999,not stated,no,10999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,screen,Display (LCD Module),3199,not stated,no,3199.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,battery,Battery,1299,not stated,no,1299.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,camera,Camera Front 16MP,899,not stated,no,899.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,back_panel,Back Cover,399,not stated,no,399.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 5G,17999,mid,charging_port,Sub Board (PCB-SB),299,not stated,no,299.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,battery,Battery,1099,not stated,no,1099.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,board,Mother Board 8GB+128GB,9899,not stated,no,9899.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,screen,Display (LCD Module),3999,not stated,no,3999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,camera,Camera Wide Angle,2699,not stated,no,2699.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,back_panel,Back Cover,899,not stated,no,899.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Redmi Note 13 Pro 5G,23999,mid,charging_port,Sub Board (PCB-SB),599,not stated,no,599.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Redmi+Note+13+Pro+5G,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,back_panel,Cover Back (lower of two listed),2999,not stated,no,2999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,camera,Camera Wide Angle 50M (lower of two listed),3799,not stated,no,3799.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,board,Mother Board 12GB+512GB,28919,not stated,no,28919.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,screen,Display (LCD Module),8999,not stated,no,8999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,charging_port,Sub Board (PCB-SB),1999,not stated,no,1999.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,battery,Battery,1459,not stated,no,1459.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+Xiaomi,Xiaomi 14,69999,premium,speaker_mic,Speaker,399,not stated,no,399.0,https://www.mi.com/in/support/spare-part-prices/detail/?category=Mobile&device=Xiaomi+14,2026-12-08
+realme,realme C65 5G,10499,budget,battery,Battery,999,included,no,999.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme C65 5G,10499,budget,screen,Screen Component,2699,included,no,2699.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme C65 5G,10499,budget,board,Mainboard 4G 128G,7699,included,no,7699.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme C65 5G,10499,budget,camera,Front Main Camera 8M,599,included,no,599.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme C65 5G,10499,budget,back_panel,Back Cover Component,990,included,no,990.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme 12 Pro 5G,25999,mid,battery,Battery,1490,included,no,1490.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme 12 Pro 5G,25999,mid,screen,Screen Component,6999,included,no,6999.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme 12 Pro 5G,25999,mid,camera,Front Main Camera 16M,890,included,no,890.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme 12 Pro 5G,25999,mid,board,Mainboard 8G 128G,12599,included,no,12599.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+realme,realme 12 Pro 5G,25999,mid,back_panel,Back Cover Component,1390,included,no,1390.0,https://www.realme.com/in/support/spare-parts-price,2026-12-08
+vivo,vivo T4x 5G,13999,budget,board,Main Board 6G+128G,7000,included,no,7000.0,https://www.vivo.com/in/support/accessory,2026-12-08
+vivo,vivo T4x 5G,13999,budget,screen,Screen Assembly,3000,included,no,3000.0,https://www.vivo.com/in/support/accessory,2026-12-08
+vivo,vivo T4x 5G,13999,budget,back_panel,Battery Cover,1260,included,no,1260.0,https://www.vivo.com/in/support/accessory,2026-12-08
+vivo,vivo T4x 5G,13999,budget,camera,Rear Main Camera,1240,included,no,1240.0,https://www.vivo.com/in/support/accessory,2026-12-08
+vivo,vivo T4x 5G,13999,budget,battery,Battery,1360,included,no,1360.0,https://www.vivo.com/in/support/accessory,2026-12-08
+Apple,iPhone 13,79900,premium,battery,Battery service,9900,may be extra,yes,9900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 13,79900,premium,back_panel,Back glass damage,41900,may be extra,yes,41900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 13,79900,premium,camera,Rear camera damage,18900,may be extra,yes,18900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 13,79900,premium,screen,Screen damage,27900,may be extra,yes,27900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 14,79900,premium,battery,Battery service,10900,may be extra,yes,10900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 14,79900,premium,back_panel,Back glass damage,16900,may be extra,yes,16900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 14,79900,premium,camera,Rear camera damage,18900,may be extra,yes,18900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 14,79900,premium,screen,Screen damage,27900,may be extra,yes,27900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 15,79900,premium,battery,Battery service,10900,may be extra,yes,10900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 15,79900,premium,back_panel,Back glass damage,16900,may be extra,yes,16900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 15,79900,premium,camera,Rear camera damage,18900,may be extra,yes,18900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Apple,iPhone 15,79900,premium,screen,Screen damage,27900,may be extra,yes,27900.0,https://support.apple.com/en-in/iphone/repair/screen-replacement,2026-12-08
+Samsung,Galaxy A15 5G,19499,mid,screen,Main Screen Assembly,3370,excluded,no,3976.6,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A15 5G,19499,mid,back_panel,Back Glass/Cover,650,excluded,no,767.0,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A15 5G,19499,mid,board,Motherboard 128 GB,21940,excluded,no,25889.2,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08
+Samsung,Galaxy A15 5G,19499,mid,battery,Battery,1580,excluded,no,1864.4,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,2026-12-08

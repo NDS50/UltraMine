@@ -57,6 +57,8 @@ def evaluate(frame: pd.DataFrame, prices: PriceList, params: dict,
         rows.append({
             "device_id": r.get("device_id"),
             "tier": d.tier,
+            "case_type": _case_type(r.get("case_type")),
+            "repair_channel": d.repair_channel,
             "tech_route": r.get("tech_route"),
             "urbanmine_route": rec.best,
             "urbanmine_confidence": round(rec.confidence, 3),
@@ -111,6 +113,32 @@ def evaluate(frame: pd.DataFrame, prices: PriceList, params: dict,
     err_b2 = (per["b2_questionnaire_asis_inr"] - pd.to_numeric(per["tech_value_asis_inr"], errors="coerce")).abs()
     summary["tests"]["asis_error_urbanmine_vs_b2_questionnaire"] = sign_test(err_um.tolist(), err_b2.tolist())
     return summary, per
+
+
+def _case_type(value) -> str:
+    """Blank means a phone seen in person (records made before case_type existed)."""
+    text = "" if value is None or value != value else str(value).strip().lower()
+    return text or "real_phone"
+
+
+def by_case_type(frame: pd.DataFrame, prices: PriceList, params: dict,
+                 ml: RidgeRouteModel | None = None, min_cases: int = 3) -> dict:
+    """Separate results for real phones and scenario cards (docs/05_ANALYSIS_PLAN.md).
+
+    Only run when both kinds are present; each part needs at least ``min_cases``
+    devices with a technician route.
+    """
+    kinds = frame.get("case_type", pd.Series(dtype=str)).map(_case_type) if "case_type" in frame else None
+    if kinds is None or kinds.nunique() < 2:
+        return {}
+    out = {}
+    for kind in sorted(kinds.unique()):
+        part = frame[kinds == kind]
+        if part["tech_route"].notna().sum() < min_cases:
+            out[kind] = {"skipped": f"fewer than {min_cases} devices with a technician route"}
+            continue
+        out[kind], _ = evaluate(part, prices, params, ml)
+    return out
 
 
 def _fmt(x, digits=2):
@@ -185,6 +213,7 @@ def main() -> None:
     prices = PriceList.from_csv(args.prices)
     params = load_params(args.params)
     summary, per = evaluate(frame, prices, params, ml)
+    split_results = by_case_type(frame, prices, params, ml)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -192,6 +221,12 @@ def main() -> None:
     (out / "report.md").write_text(to_markdown(summary, label), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     per.to_csv(out / "per_device.csv", index=False)
+    for kind, res in split_results.items():
+        if "skipped" in res:
+            print(f"{kind}: skipped ({res['skipped']})")
+            continue
+        (out / f"report_{kind}.md").write_text(to_markdown(res, f"{label}, case_type={kind}"), encoding="utf-8")
+        (out / f"summary_{kind}.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
     print(to_markdown(summary, label))
     print(f"written to {out}/")
 

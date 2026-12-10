@@ -289,3 +289,153 @@ def test_evaluate_keeps_one_row_per_device():
 
     frame = pd.concat([_synthetic_frame().head(2)] * 2, ignore_index=True)
     assert len(primary_rows(frame)) == 2
+
+
+# ---------------------------------------------------------------------------
+# Repair channel, model-specific prices, stale quotes, as-is survey, cards
+# ---------------------------------------------------------------------------
+
+from datetime import date  # noqa: E402
+
+from urbanmine.asis_survey import apply_discounts, discounts  # noqa: E402
+from urbanmine.schema import CHANNELS, parse_channel  # noqa: E402
+
+
+def _price_rows(rows):
+    cols = ["tier", "part", "new_part_cost_inr", "used_part_resale_inr", "labour_inr",
+            "source_shop", "quote_date", "channel", "brand", "model"]
+    base = pd.read_csv(ROOT / "data" / "price_list_placeholder.csv")
+    return PriceList(pd.concat([base, pd.DataFrame(rows, columns=cols)], ignore_index=True))
+
+
+def test_old_price_files_without_new_columns_still_load():
+    old = pd.read_csv(ROOT / "data" / "price_list_placeholder.csv").iloc[:, :7]
+    prices = PriceList(old)
+    assert prices.get("mid", "screen") == PRICES.get("mid", "screen")
+    assert not prices.has_model_rows
+
+
+def test_parse_channel_accepts_aliases_and_rejects_unknown():
+    assert parse_channel("") == "local"
+    assert parse_channel("Service Center") == "service_centre"
+    assert parse_channel("third-party") == "third_party"
+    assert set(CHANNELS) == {"local", "service_centre", "third_party"}
+    with pytest.raises(ValueError):
+        parse_channel("online")
+
+
+def test_channel_changes_repair_cost_and_can_flip_the_route():
+    prices = _price_rows([
+        ["mid", "screen", 3612, None, 0, "official", "2026-12-08", "service_centre", "Xiaomi", "Redmi Note 13 5G"],
+        ["mid", "screen", 5899, None, 0, "chain", "2026-12-08", "third_party", "Xiaomi", "Redmi Note 13 5G"],
+    ])
+    params = copy.deepcopy(PARAMS)
+    params["asis_discount"]["cracked_glass"] = 0.5
+    d = device(brand="Xiaomi", model="Redmi Note 13 5G", launch_price_inr=17999,
+               working_used_price_inr=12800, screen="cracked_glass", battery_health_pct=88, weight_g=175)
+    sc = route_values(d, prices, params, channel="service_centre")["repair"]
+    tp = route_values(d, prices, params, channel="third_party")["repair"]
+    assert sc - tp == pytest.approx(5899 - 3612)
+    assert recommend(d, prices, params, channel="service_centre").best == "repair"
+    assert recommend(d, prices, params, channel="third_party").best == "asis"
+
+
+def test_device_channel_is_used_by_default_and_can_be_overridden():
+    prices = _price_rows([["mid", "screen", 100, None, 0, "x", "2026-12-08", "third_party", "", ""]])
+    d = device(screen="cracked_glass", repair_channel="third_party")
+    assert d.repair_channel == "third_party"
+    assert recommend(d, prices, PARAMS).channel == "third_party"
+    assert recommend(d, prices, PARAMS, channel="local").channel == "local"
+    with pytest.raises(ValueError):
+        recommend(d, prices, PARAMS, channel="online")
+
+
+def test_missing_channel_price_falls_back_to_local_with_a_warning():
+    d = device(screen="cracked_glass")
+    rec = recommend(d, PRICES, PARAMS, channel="service_centre")
+    local = recommend(d, PRICES, PARAMS, channel="local")
+    assert rec.estimates["repair"].p50 == pytest.approx(local.estimates["repair"].p50)
+    assert any("local shop price used instead" in w for w in rec.warnings)
+
+
+def test_incomplete_model_row_is_skipped_for_the_route_that_needs_the_blank():
+    # labour blank: repair falls back; used price blank does not matter for a repair
+    prices = _price_rows([["mid", "screen", 3000, None, None, "official", "2026-12-08",
+                           "service_centre", "Test", "T1"]])
+    row = prices.lookup("mid", "screen", "service_centre", "Test", "T1", need=("new", "labour"))
+    assert (row.channel, row.level) == ("local", "tier")
+    prices = _price_rows([["mid", "screen", 3000, None, 400, "official", "2026-12-08",
+                           "service_centre", "Test", "T1"]])
+    row = prices.lookup("mid", "screen", "service_centre", "Test", "T1", need=("new", "labour"))
+    assert (row.channel, row.level, row.new) == ("service_centre", "model", 3000)
+
+
+def test_model_row_matches_when_brand_is_typed_into_the_model_field():
+    prices = _price_rows([["mid", "screen", 999, 400, 100, "s", "2026-12-08", "local", "Xiaomi", "Redmi Note 13 5G"]])
+    row = prices.lookup("mid", "screen", "local", "", "xiaomi redmi-note 13 5g")
+    assert row.level == "model" and row.new == 999
+
+
+def test_stale_and_undated_quotes_are_flagged_but_numbers_do_not_change():
+    d = device(screen="cracked_glass")
+    dated = _price_rows([["mid", "screen", 2800, 1000, 400, "s", "2026-01-01", "local", "", ""]])
+    rec_old = recommend(d, dated, PARAMS, today=date(2026, 12, 8))
+    rec_new = recommend(d, dated, PARAMS, today=date(2026, 2, 1))
+    assert any("older than 180 days" in w and "screen" in w for w in rec_old.warnings)
+    assert not any("older than" in w for w in rec_new.warnings)
+    assert rec_old.estimates["repair"].p50 == rec_new.estimates["repair"].p50
+    assert any("no quote date" in w for w in recommend(d, PRICES, PARAMS).warnings)
+    assert any(line.startswith("Price note:") for line in rec_old.explanation)
+
+
+def test_sensitivity_scaling_also_scales_model_rows():
+    prices = _price_rows([["mid", "screen", 1000, 500, 200, "s", "2026-12-08", "local", "Test", "T1"]])
+    scaled = prices.scaled(new=1.2)
+    assert scaled.lookup("mid", "screen", "local", "Test", "T1").new == pytest.approx(1200)
+    assert prices.lookup("mid", "screen", "local", "Test", "T1").new == 1000
+
+
+def test_asis_survey_medians_replace_placeholders_only_with_enough_answers():
+    survey = pd.DataFrame({
+        "condition": ["cracked_glass"] * 3 + ["camera"],
+        "working_offer_inr": [10000, 8000, 12000, 9000],
+        "faulty_offer_inr": [5000, 4400, 6000, 8000],
+    })
+    measured = discounts(survey, known=set(PARAMS["asis_discount"]))
+    assert measured["cracked_glass"]["median"] == pytest.approx(0.5)
+    assert measured["cracked_glass"]["used"] and not measured["camera"]["used"]
+    fitted = apply_discounts(PARAMS, measured)
+    assert fitted["asis_discount"]["cracked_glass"] == pytest.approx(0.5)
+    assert fitted["asis_discount"]["camera"] == PARAMS["asis_discount"]["camera"]
+    assert PARAMS["asis_discount"]["cracked_glass"] == 0.25  # original untouched
+
+
+def test_scenario_cards_print_without_answers_and_merge_to_device_rows(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_cards
+
+    cards = pd.read_csv(ROOT / "data" / "scenario_cards.csv")
+    assert len(cards) == 20 and cards["card_id"].is_unique
+    page = make_cards.card_html(cards.iloc[0])
+    assert "Front glass cracked" in page and "urbanmine" not in page.lower()
+    rating = pd.DataFrame({"card_id": ["C01", "C01"], "technician_code": ["T1", "T2"],
+                           "tech_route": ["repair", "asis"], "tech_value_repair_inr": [7000, 6000],
+                           "tech_value_asis_inr": [6000, 6500], "tech_value_parts_inr": [2500, 2000],
+                           "tech_value_recycle_inr": [50, 50], "notes": ["", ""]})
+    rows = make_cards.merge(cards, [rating])
+    assert rows.columns.tolist() == DEVICE_COLUMNS
+    assert set(rows["case_type"]) == {"scenario_card"} and set(rows["repair_channel"]) == {"service_centre"}
+    assert rows["device_id"].tolist() == ["C01", "C01"]
+
+
+def test_evaluate_reports_real_phones_and_cards_separately():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import evaluate
+
+    frame = pd.read_csv(ROOT / "data" / "sample_synthetic_devices.csv")
+    frame = evaluate.primary_rows(frame)
+    frame["case_type"] = ["scenario_card" if i % 2 else "real_phone" for i in range(len(frame))]
+    parts = evaluate.by_case_type(frame, PRICES, PARAMS)
+    assert set(parts) == {"real_phone", "scenario_card"}
+    assert all("urbanmine" in v or "skipped" in v for v in parts.values())
+    assert evaluate.by_case_type(frame.assign(case_type=""), PRICES, PARAMS) == {}

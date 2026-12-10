@@ -18,12 +18,16 @@ percentiles and how often each route comes out best.
 from __future__ import annotations
 
 import json
+from datetime import date
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 
-from .schema import ROUTES, Device, PriceList
+from .schema import CHANNEL_LABELS, CHANNELS, ROUTES, Device, PriceList, PriceRow
+
+REPAIR_NEED = ("new", "labour")  # price fields a repair needs
+PARTS_NEED = ("used",)  # price field the parts route needs
 
 DEFAULT_PARAMS = Path(__file__).resolve().parent.parent / "config" / "params.json"
 
@@ -132,8 +136,15 @@ def _draws(n: int, spread: float, rng: np.random.Generator | None):
     return rng.uniform(1.0 - spread, 1.0 + spread, size=n)
 
 
-def route_values(d: Device, prices: PriceList, params: dict, rng=None, n: int = 1) -> dict:
-    """Net value of each route. With ``rng``, returns arrays of ``n`` draws."""
+def route_values(d: Device, prices: PriceList, params: dict, rng=None, n: int = 1,
+                 channel: str | None = None) -> dict:
+    """Net value of each route. With ``rng``, returns arrays of ``n`` draws.
+
+    ``channel`` sets who does the repair; by default the device's own
+    ``repair_channel``. Used-part prices for the parts route always come
+    from local shops, because that is where harvested parts are sold.
+    """
+    channel = channel or d.repair_channel
     unc = params["uncertainty"]
     ps, pp = unc["price_spread"], unc["prob_spread"]
     tier = d.tier
@@ -148,8 +159,8 @@ def route_values(d: Device, prices: PriceList, params: dict, rng=None, n: int = 
     if repair_feasible(d) and faults:
         cost = 0.0
         for part in faults:
-            row = prices.get(tier, part)
-            cost = cost + (row["new"] + row["labour"]) * _draws(n, ps, rng)
+            row = prices.lookup(tier, part, channel, d.brand, d.model, need=REPAIR_NEED)
+            cost = cost + (row.new + row.labour) * _draws(n, ps, rng)
         p = repair_success_probability(d, faults, params)
         if rng is not None:
             p = np.clip(p + rng.uniform(-pp, pp, size=n), 0.0, 1.0)
@@ -170,7 +181,7 @@ def route_values(d: Device, prices: PriceList, params: dict, rng=None, n: int = 
     # Parts recovery
     gross = 0.0
     for part, yld in harvestable_parts(d, params).items():
-        used = prices.get(tier, part)["used"]
+        used = prices.lookup(tier, part, "local", d.brand, d.model, need=PARTS_NEED).used
         gross = gross + used * yld * _draws(n, ps, rng)
     labour = params["dismantling_labour_inr"] * _draws(n, ps, rng)
     parts = gross - labour - handling
@@ -200,19 +211,30 @@ class Recommendation:
     uncertain: bool
     estimates: dict[str, RouteEstimate]
     explanation: list[str] = field(default_factory=list)
+    channel: str = "local"
+    warnings: list[str] = field(default_factory=list)
 
     def point_values(self) -> dict[str, float | None]:
         return {r: e.point for r, e in self.estimates.items()}
 
 
-def recommend(d: Device, prices: PriceList, params: dict) -> Recommendation:
-    _check_prices(d, prices, params)
-    point = route_values(d, prices, params)
+def recommend(d: Device, prices: PriceList, params: dict, channel: str | None = None,
+              today: date | None = None) -> Recommendation:
+    """Best route for one device.
+
+    ``channel`` overrides the device's repair channel. ``today`` is the date
+    used for the stale-price check (defaults to the real date).
+    """
+    channel = channel or d.repair_channel
+    if channel not in CHANNELS:
+        raise ValueError(f"channel must be one of {CHANNELS}, got {channel!r}")
+    used_rows = _check_prices(d, prices, params, channel)
+    point = route_values(d, prices, params, channel=channel)
 
     unc = params["uncertainty"]
     n = unc["n_samples"]
     rng = np.random.default_rng(unc["seed"])
-    sims = route_values(d, prices, params, rng=rng, n=n)
+    sims = route_values(d, prices, params, rng=rng, n=n, channel=channel)
 
     feasible = [r for r in ROUTES if sims[r] is not None]
     stack = np.vstack([np.broadcast_to(sims[r], (n,)) for r in feasible])
@@ -237,7 +259,8 @@ def recommend(d: Device, prices: PriceList, params: dict) -> Recommendation:
 
     best = max(feasible, key=lambda r: estimates[r].p50)
     conf = estimates[best].p_best
-    rec = Recommendation(best, conf, conf < params["min_confidence"], estimates)
+    rec = Recommendation(best, conf, conf < params["min_confidence"], estimates, channel=channel)
+    rec.warnings = price_warnings(used_rows, channel, prices, params, today)
     rec.explanation = explain(d, prices, params, rec)
     return rec
 
@@ -248,11 +271,12 @@ def explain(d: Device, prices: PriceList, params: dict, rec: Recommendation) -> 
     if not repair_feasible(d):
         lines.append("Repair excluded: confirmed board fault is not repairable at shop level.")
     elif faults:
-        cost = sum(prices.get(d.tier, f)["new"] + prices.get(d.tier, f)["labour"] for f in faults)
+        rows = [prices.lookup(d.tier, f, rec.channel, d.brand, d.model, need=REPAIR_NEED) for f in faults]
+        cost = sum(r.new + r.labour for r in rows)
         p = repair_success_probability(d, faults, params)
         lines.append(
-            f"Repair needs {', '.join(faults)} (parts + labour INR {cost:,.0f}); "
-            f"estimated success chance {p:.0%}."
+            f"Repair needs {', '.join(faults)} (parts + labour INR {cost:,.0f} at "
+            f"{CHANNEL_LABELS[rec.channel].lower()}); estimated success chance {p:.0%}."
         )
     else:
         lines.append("Repair not applicable: no faults found, so the phone sells as working (see as-is).")
@@ -268,14 +292,63 @@ def explain(d: Device, prices: PriceList, params: dict, rec: Recommendation) -> 
             f"Low confidence: {rec.best} wins in only {rec.confidence:.0%} of simulations. "
             "Ask a technician before acting."
         )
+    lines.extend(f"Price note: {w}" for w in rec.warnings)
     return lines
 
 
-def _check_prices(d: Device, prices: PriceList, params: dict) -> None:
-    needed = set(repair_faults(d, params)) | set(harvestable_parts(d, params))
-    for part in needed:
-        row = prices.get(d.tier, part)
-        if any(v is None for v in row.values()):
+def _check_prices(d: Device, prices: PriceList, params: dict, channel: str = "local") -> dict:
+    """Resolve every price the device needs; fail clearly on blanks.
+
+    Returns {(purpose, part): PriceRow} so warnings can say where each price came from.
+    """
+    rows: dict[tuple[str, str], PriceRow] = {}
+    for part in repair_faults(d, params) if repair_feasible(d) else []:
+        rows[("repair", part)] = prices.lookup(d.tier, part, channel, d.brand, d.model, need=REPAIR_NEED)
+    for part in harvestable_parts(d, params):
+        rows[("parts", part)] = prices.lookup(d.tier, part, "local", d.brand, d.model, need=PARTS_NEED)
+    for (purpose, part), row in rows.items():
+        if not row.complete(REPAIR_NEED if purpose == "repair" else PARTS_NEED):
             raise ValueError(
                 f"price list row tier={d.tier}, part={part} has blank values; fill it from local quotes"
             )
+    return rows
+
+
+def price_warnings(rows: dict, channel: str, prices: PriceList, params: dict,
+                   today: date | None = None) -> list[str]:
+    """Plain-language notes about fallbacks and old or undated quotes.
+
+    These never change the numbers; they tell the user how far to trust them.
+    """
+    today = today or date.today()
+    max_age = params.get("stale_after_days", 180)
+    notes = []
+    other_channel = sorted({p for (purpose, p), r in rows.items() if purpose == "repair" and r.channel != channel})
+    if other_channel:
+        notes.append(f"no {CHANNEL_LABELS[channel].lower()} price for {', '.join(other_channel)}; "
+                     "local shop price used instead.")
+    if prices.has_model_rows:
+        tier_only = sorted({p for (purpose, p), r in rows.items() if purpose == "repair" and r.level == "tier"})
+        if tier_only:
+            notes.append(f"no price for this exact model for {', '.join(tier_only)}; tier average used.")
+    undated, old = set(), set()
+    for (_, part), r in rows.items():
+        when = _parse_date(r.quote_date)
+        if when is None:
+            undated.add(part)
+        elif (today - when).days > max_age:
+            old.add(part)
+    if undated:
+        notes.append(f"no quote date for {', '.join(sorted(undated))}.")
+    if old:
+        notes.append(f"quotes older than {max_age} days for {', '.join(sorted(old))}; refresh them.")
+    return notes
+
+
+def _parse_date(text: str) -> date | None:
+    if not text:
+        return None
+    try:
+        return date.fromisoformat(str(text)[:10])
+    except ValueError:
+        return None

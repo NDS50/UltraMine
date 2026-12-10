@@ -15,6 +15,8 @@ Reference numbers point to SOURCES.md.
 
 Evidence that the decision matters: SellCell's analysis found that, on average, repairing a phone screen before trading it in lost money [52], while a cheap battery or port fix can move a phone into a better price band [11]. The right route depends on the specific device and local prices.
 
+It also depends on who does the repair. Third-party repair chains such as Cashify publish model-wise repair prices [9]; brands publish official part prices (`data/reference/`). Compared on the same repairs in December 2026, the chain was 63–84 % dearer than the Xiaomi service centre for Redmi screens and batteries and 60–68 % cheaper than Apple for iPhone 13–15. Cashify offers no repair service in Chhatrapati Sambhajinagar, and local shops we found online (directory listings, IndiaMART) publish no model-wise prices, so local repair prices exist only as field quotes.
+
 ## The gap UrbanMine fills
 
 No open tool we found does all three of the following:

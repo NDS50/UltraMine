@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 from .model import Recommendation, recommend
-from .schema import ROUTE_LABELS, ROUTES, Device, PriceList
+from .schema import CHANNEL_LABELS, ROUTE_LABELS, ROUTES, Device, PriceList
 
 
 def card(device_id: str, d: Device, rec: Recommendation) -> str:
@@ -26,7 +26,8 @@ def card(device_id: str, d: Device, rec: Recommendation) -> str:
         else:
             rows.append(f"| {ROUTE_LABELS[r]} | n/a | n/a | n/a | not feasible |")
     why = "\n".join(f"- {line}" for line in rec.explanation)
-    return f"{head}\n\n{verdict}\n\n" + "\n".join(rows) + f"\n\nWhy:\n{why}\n"
+    channel = f"Repair priced at: {CHANNEL_LABELS[rec.channel]}."
+    return f"{head}\n\n{verdict}\n\n{channel}\n\n" + "\n".join(rows) + f"\n\nWhy:\n{why}\n"
 
 
 def batch(frame: pd.DataFrame, prices: PriceList, params: dict) -> tuple[pd.DataFrame, str]:
@@ -37,7 +38,8 @@ def batch(frame: pd.DataFrame, prices: PriceList, params: dict) -> tuple[pd.Data
         device_id = str(r.get("device_id") or f"row{i + 1}")
         rows.append({
             "device_id": device_id, "model": d.model, "route": rec.best, "confidence": round(rec.confidence, 3),
-            "low_confidence": rec.uncertain,
+            "low_confidence": rec.uncertain, "repair_channel": rec.channel,
+            "price_warnings": len(rec.warnings),
             **{f"{k}_p50_inr": None if not v.feasible else round(v.p50) for k, v in rec.estimates.items()},
         })
         cards.append(card(device_id, d, rec))

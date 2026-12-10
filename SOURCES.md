@@ -78,6 +78,20 @@ Accessed 4–7 December 2026. The note after each source says what it supports i
 51. Pathak, S. and Fatorachian, H. (2026), "Operations Research-Based Formalisation and Design of Sustainable Reverse Logistics for E-Waste Supply Chains," *Business Strategy and the Environment*. https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Operations-Research-Based-Formalisation-and-Design-of/991120791802346 Supports OR-based selection of repair, reuse and cannibalisation routes.
 52. SellCell, "Should you repair your smartphone before trade-in?" https://www.sellcell.com/blog/?p=17004 Supports the finding that screen repair before trade-in lost money on average.
 
+## Published repair and scrap prices (checked 8 Dec 2026; copies in data/reference/)
+
+53. Samsung India, *Spare part pricing list for repair*. https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/ Supports official Galaxy part prices (GST and labour excluded).
+54. Xiaomi India, *Spare part prices*. https://www.mi.com/in/support/spare-part-prices/detail/ Supports official Redmi and Xiaomi part prices.
+55. realme India, *Spare parts price*. https://www.realme.com/in/support/spare-parts-price Supports official realme part prices and the published labour charge (INR 350 with parts, excluding tax).
+56. vivo India, *Parts and accessories*. https://www.vivo.com/in/support/accessory Supports official vivo part prices.
+57. vivo India, *Labour cost*. https://www.vivo.com/in/content/labour-cost Supports the published labour charge (INR 250 with parts, excluding tax).
+58. Apple India, *iPhone screen repair and service costs*. https://support.apple.com/en-in/iphone/repair/screen-replacement Supports official iPhone 13–15 repair fees (labour included).
+59. Cashify, model-wise repair price pages, e.g. https://www.cashify.in/repair/xiaomi/xiaomi-redmi-note-13 Supports third-party chain prices (Pune; no repair service listed for Chhatrapati Sambhajinagar).
+60. IndiaMART, mobile phone scrap listings. https://m.indiamart.com/impcat/mobile-phone-scrap.html Supports the INR 250/kg phone-scrap rate used as `recycle_rate_inr_per_kg` (seller asking price; upper bound).
+61. scraprates.in, e-waste scrap price pages, e.g. https://scraprates.in/mauganj/e-waste-scrap-price Supports the mixed e-waste wholesale baseline (about INR 42–44/kg).
+62. Maharashtra Pollution Control Board, *Circular Economy Directory 2025 (R3)*. https://www.mpcb.gov.in/sites/default/files/whats_new/2025-11/MPCB%20Circular%20Economy%20Directory%202025%20R3_compressed.pdf Supports the list of authorised recyclers near Chhatrapati Sambhajinagar.
+63. Three Best Rated, *Cell phone repair in Aurangabad*. https://threebestrated.in/cell-phone-repair-in-aurangabad-mh Supports the finding that local shops publish no model-wise prices online.
+
 ## Still to add from field work
 
 - Local technician quotes, part prices and recycler rates collected in Chhatrapati Sambhajinagar (the project's primary data). Record shop codes and dates; do not record personal names without consent.
