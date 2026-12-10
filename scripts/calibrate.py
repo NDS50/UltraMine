@@ -7,9 +7,13 @@
 A grid search picks the values that minimise the mean absolute error of the
 point estimates against technician net values. Test devices are never used.
 
+With --asis-survey, the as-is discounts are first set from shop answers
+(urbanmine/asis_survey.py). They are then measured, not fitted, so the
+asis_scale search is switched off.
+
 Usage:
     python scripts/calibrate.py --devices data/devices.csv --prices data/price_list.csv \
-        [--out config/params_calibrated.json]
+        [--asis-survey data/asis_survey.csv] [--out config/params_calibrated.json]
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from urbanmine.asis_survey import apply_discounts, discounts, load_survey  # noqa: E402
 from urbanmine.model import load_params, route_values  # noqa: E402
 from urbanmine.schema import ROUTES, Device, PriceList, load_devices  # noqa: E402
 
@@ -60,6 +65,7 @@ def main() -> None:
     ap.add_argument("--prices", default=str(ROOT / "data" / "price_list.csv"))
     ap.add_argument("--params", default=str(ROOT / "config" / "params.json"))
     ap.add_argument("--out", default=str(ROOT / "config" / "params_calibrated.json"))
+    ap.add_argument("--asis-survey", default=None, help="shop answers on faulty vs working offers")
     args = ap.parse_args()
 
     frame = load_devices(args.devices)
@@ -68,6 +74,16 @@ def main() -> None:
         sys.exit("no dev devices to calibrate on")
     prices = PriceList.from_csv(args.prices)
     base = load_params(args.params)
+    grid = dict(GRID)
+    if args.asis_survey:
+        measured = discounts(load_survey(args.asis_survey), known=set(base["asis_discount"]))
+        for cond, res in sorted(measured.items()):
+            state = "used" if res["used"] else "too few answers, placeholder kept"
+            print(f"as-is discount {cond}: median {res['median']:.2f} "
+                  f"(IQR {res['q25']:.2f} to {res['q75']:.2f}, n={res['n']}) - {state}")
+        base = apply_discounts(base, measured)
+        base["_asis_survey"] = {c: r for c, r in measured.items()}
+        grid["asis_scale"] = np.array([1.0])
 
     devices, truths = [], []
     for _, r in frame.iterrows():
@@ -77,7 +93,7 @@ def main() -> None:
 
     start = objective(devices, truths, prices, base)
     best = (start, None)
-    for rvf, py, sc in product(*GRID.values()):
+    for rvf, py, sc in product(*grid.values()):
         score = objective(devices, truths, prices, apply(base, rvf, py, sc))
         if score < best[0]:
             best = (score, (rvf, py, sc))

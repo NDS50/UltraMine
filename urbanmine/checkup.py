@@ -53,7 +53,7 @@ def run_checkup(ask: Ask = input, device_id: str = "", technician_code: str = ""
     row = {c: "" for c in DEVICE_COLUMNS}
     row.update(
         device_id=device_id, record_date=date.today().isoformat(), technician_code=technician_code,
-        split=split, consent_given="yes",
+        split=split, consent_given="yes", repair_channel="local", case_type="real_phone",
     )
     row["brand"] = ask("Brand: ").strip()
     row["model"] = ask("Model: ").strip()

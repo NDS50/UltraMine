@@ -53,4 +53,6 @@ With 20–30 devices the test set has about 7–10 phones. McNemar's test needs 
 
 ## Deviations
 
-None so far. Add dated entries here if the plan changes.
+1. **8 Dec 2026, before any field data was collected.** Two additions, both decided before data collection:
+   - *Scenario cards.* Besides real phones, technicians rate 20 written cards (`data/scenario_cards.csv`). Results are reported three ways: all cases, real phones only, and cards only (`scripts/evaluate.py` writes `report_real_phone.md` and `report_scenario_card.md` when both kinds are present). The primary outcome is unchanged and is also reported on real phones alone.
+   - *Measured as-is discounts and the repair channel.* As-is discounts come from the shop survey when at least three answers exist (`docs/03_METHODOLOGY.md`, Calibration), and each case records its repair channel. Neither uses test devices.

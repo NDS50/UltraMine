@@ -13,12 +13,18 @@
 | Demo fails at the venue | Low | Lost marks | Offline app, screenshots, screen recording, USB backup |
 | Identification marks left on slides | Low | Disqualification risk (Guideline 20) | Checklist in docs/10; second member checks |
 | Category not confirmed | Medium | Wrong track | Ask the coordinator before the round |
+| Shops will not answer the as-is discount questions | Medium | Placeholder discounts stay, and the answer depends on them | Ask about one common model only; a cracked-glass answer from three shops is enough to replace the placeholder |
+| Service centre will not give labour charges | Medium | Service-centre repairs fall back to local prices | The tool says so on every affected result; record the refusal |
 
 ## Limitations of the method
 
 - **Small sample from one city.** Results are a feasibility study and may not hold elsewhere.
 - **Technicians as ground truth.** Technicians disagree; their values are estimates, not sale prices. Agreement is read against technician–technician agreement.
-- **Tiered prices.** Parts are priced by tier (budget, mid, premium), not by model.
+- **Tiered prices.** Parts are priced by tier (budget, mid, premium) unless a model-specific row exists. A phone with no model row gets the tier average, and the result says so.
+- **The as-is discount drives the answer.** For a cracked screen the best route can change between a 25 % and a 50 % discount. Until the shop survey replaces the placeholders, results for damaged phones are illustrative.
+- **Channel prices from outside the city.** Third-party chain prices are Cashify's Pune prices, because Cashify offers no repair service in Chhatrapati Sambhajinagar. Official prices are national list prices; Samsung and Xiaomi do not publish labour.
+- **Recycling rate.** INR 250/kg is a seller's asking price for phone scrap in another city, so it is an upper bound on what an owner is paid. An authorised recycler's quote should replace it. A whole-phone scrap price per piece (INR 1,200 in one listing) is really a parts-buyer price and belongs to the parts route, not recycling.
+- **Xiaomi "LCD module".** Xiaomi lists an LCD module for the Redmi Note 13 5G and 13 Pro, which have AMOLED panels; confirm part and price at a service centre.
 - **Board faults.** A confirmed board fault makes repair infeasible; board-level repair is not modelled.
 - **Failed repairs** fall back to the recycling value; in reality some parts could still be sold, so repair is valued conservatively.
 - **Uncertainty bands** are set by judgement (±20 % prices, ±0.10 probabilities), not estimated from data; the sensitivity analysis shows how much this matters.

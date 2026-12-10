@@ -7,7 +7,9 @@
   "untested_parts_yield": 0.5,
   "water_damage_parts_yield": 0.5,
   "battery_replace_below_pct": 80,
-  "recycle_rate_inr_per_kg": 300,
+  "recycle_rate_inr_per_kg": 250,
+  "_recycle_rate_source": "IndiaMART listing for loose mobile phone scrap, INR 250/kg (seller asking price, another city; an upper bound for what an owner is paid). See data/reference/scrap_rates_2026-12-08.csv. Replace with an MPCB-authorised recycler quote.",
+  "stale_after_days": 180,
   "asis_discount": {
     "cracked_glass": 0.25,
     "display_dead": 0.45,

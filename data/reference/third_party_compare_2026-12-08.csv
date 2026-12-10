@@ -1,0 +1,16 @@
+model,repair,official_part_inr,gst,official_all_in_inr,cashify_all_in_inr,cashify_vs_official,official_source,cashify_source,checked_on
+Redmi 13 5G,screen,1999,not stated,2412.0,2399,-0.005,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-13-5g,2026-12-08
+Redmi 13 5G,battery,699,not stated,1112.0,1999,0.798,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-13-5g,2026-12-08
+Redmi Note 13 5G,screen,3199,not stated,3612.0,5899,0.633,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-note-13,2026-12-08
+Redmi Note 13 5G,battery,1299,not stated,1712.0,2399,0.401,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-note-13,2026-12-08
+Redmi Note 13 Pro 5G,screen,3999,not stated,4412.0,8099,0.836,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-note-13-pro,2026-12-08
+Redmi Note 13 Pro 5G,battery,1099,not stated,1512.0,2499,0.653,https://www.mi.com/in/support/spare-part-prices/,https://www.cashify.in/repair/xiaomi/xiaomi-redmi-note-13-pro,2026-12-08
+Galaxy A15 5G,screen,3370,excluded,4389.6,4499,0.025,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,https://www.cashify.in/repair/samsung/samsung-galaxy-a15-5g,2026-12-08
+Galaxy A15 5G,battery,1580,excluded,2277.4,1799,-0.21,https://www.samsung.com/in/support/spare-part-pricing-list-for-repair/,https://www.cashify.in/repair/samsung/samsung-galaxy-a15-5g,2026-12-08
+iPhone 13,screen,27900,fee incl. labour,27900.0,8999,-0.677,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-13,2026-12-08
+iPhone 13,battery,9900,fee incl. labour,9900.0,3499,-0.647,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-13,2026-12-08
+iPhone 13,rear camera,18900,fee incl. labour,18900.0,6999,-0.63,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-13,2026-12-08
+iPhone 14,screen,27900,fee incl. labour,27900.0,9999,-0.642,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-14,2026-12-08
+iPhone 14,battery,10900,fee incl. labour,10900.0,3999,-0.633,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-14,2026-12-08
+iPhone 15,screen,27900,fee incl. labour,27900.0,10999,-0.606,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-15,2026-12-08
+iPhone 15,battery,10900,fee incl. labour,10900.0,3499,-0.679,https://support.apple.com/en-in/iphone/repair/screen-replacement,https://www.cashify.in/repair/apple/apple-iphone-15,2026-12-08

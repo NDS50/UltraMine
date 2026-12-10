@@ -10,6 +10,7 @@ Research question: *can a transparent, cost-aware decision model estimate used-p
 
 | Need | Go to |
 |---|---|
+| Plain-language explainer with a worked example and next steps (open in a browser) | [docs/explainer.html](docs/explainer.html) |
 | Does the project meet every competition rule and criterion? | [docs/00_REQUIREMENTS_MAP.md](docs/00_REQUIREMENTS_MAP.md) |
 | Problem, objectives, hypotheses | [docs/01_PROBLEM_STATEMENT.md](docs/01_PROBLEM_STATEMENT.md) |
 | What exists already and the gap | [docs/02_RELATED_WORK.md](docs/02_RELATED_WORK.md) |
@@ -44,14 +45,16 @@ Compared against B1 (fifty-percent repair rule), B2 (questionnaire buyback price
 
 ```bash
 pip install -r requirements.txt
-make test              # 30 tests
+make test              # 42 tests
 make demo              # Streamlit app, works offline
 make synthetic-check   # whole pipeline on invented data (results meaningless)
+make cards             # print the 20 scenario cards for technicians
+make reference         # published brand and chain prices as price-list rows
 ```
 
 ## Workflow with real data
 
-1. **Collect** following [docs/04_DATA_PROTOCOL.md](docs/04_DATA_PROTOCOL.md): the shared collection sheet, or `python -m urbanmine.checkup --out data/devices.csv`. Fill `data/price_list.csv`, and optionally `data/recyclers.csv` and `data/timing.csv`.
+1. **Collect** following [docs/04_DATA_PROTOCOL.md](docs/04_DATA_PROTOCOL.md): the shared collection sheet, or `python -m urbanmine.checkup --out data/devices.csv`. Fill `data/price_list.csv` (local quotes, plus `make reference` rows for the service-centre and third-party channels), `data/asis_survey.csv`, the scenario-card ratings, and optionally `data/recyclers.csv` and `data/timing.csv`.
 2. **Split once:** `make splits` (stratified by tier, seeded, existing splits never overwritten).
 3. **Analyse:** `make all` runs calibration on dev, evaluation on test, sensitivity and figures, in the order fixed by the analysis plan.
 4. **Extras:**
@@ -78,6 +81,7 @@ urbanmine/
   openrepair.py                phone repair outcomes from Open Repair data
   recyclers.py                 authorised recycler directory
   report.py                    per-device cards, batch tables
+  asis_survey.py               as-is discounts from shop answers
 scripts/
   assign_splits.py             dev / test split
   calibrate.py                 tune 3 settings on dev
@@ -89,8 +93,11 @@ scripts/
   batch.py                     recommendations for a whole file
   openrepair_priors.py         repair-outcome counts
   make_synthetic.py            invented rows for pipeline tests only
+  make_cards.py                print scenario cards, merge technician ratings
+  reference_to_price_list.py   published prices -> price-list rows by channel
 config/params.json             starting settings (placeholders)
-data/                          templates, placeholder prices, synthetic sample
+data/                          templates, placeholder prices, synthetic sample, scenario cards
+data/reference/                published brand, chain and scrap prices (8 Dec 2026)
 docs/                          everything the competition asks for (see Contents)
 tests/test_model.py            unit tests
 .github/workflows/tests.yml    runs the tests on every push

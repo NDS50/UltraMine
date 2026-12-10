@@ -1,0 +1,21 @@
+card_id,brand,model,age_months,launch_price_inr,working_used_price_inr,weight_g,powers_on,screen,battery_health_pct,charging_port_ok,camera_ok,speaker_mic_ok,back_panel_damaged,water_damage,board_fault,repair_channel,situation
+C01,Xiaomi,Redmi Note 13 5G,12,17999,,,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,service_centre,"Dropped it; glass cracked, display and touch still work."
+C02,Xiaomi,Redmi Note 13 5G,12,17999,,,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,third_party,"Same phone as C01, but the owner will only use a repair chain."
+C03,Samsung,Galaxy A16 5G,18,18999,,,yes,ok,72.0,yes,yes,yes,no,no,no,local,Battery lasts half a day; nothing else wrong.
+C04,Samsung,Galaxy A06,30,9999,,,yes,display_dead,88.0,yes,yes,yes,no,no,no,local,Screen went black after a fall; phone still rings.
+C05,Xiaomi,Redmi 13 5G,36,13999,,,no,ok,,yes,yes,yes,no,no,unknown,local,Stopped switching on overnight; cause not known.
+C06,realme,realme C65 5G,24,10499,,,yes,ok,88.0,yes,no,yes,no,yes,no,local,"Fell in a bucket; dried out and works, but rear camera is dead."
+C07,vivo,vivo T4x 5G,10,13999,,,yes,cracked_glass,88.0,yes,yes,yes,yes,no,no,local,Front glass and back panel both cracked; works normally.
+C08,Samsung,Galaxy A36 5G,8,32999,,,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,service_centre,Nearly new; glass cracked in the corner.
+C09,Samsung,Galaxy A55 5G,20,39999,,,yes,ok,70.0,no,yes,yes,no,no,no,local,Battery weak and charging port loose; charges only at an angle.
+C10,Xiaomi,Xiaomi 14,14,69999,,,yes,display_dead,88.0,yes,yes,yes,no,no,no,service_centre,"Display shows lines, then went dark; body is fine."
+C11,realme,realme 12 Pro 5G,18,25999,,,no,ok,,yes,yes,yes,no,no,yes,local,Technician confirmed a board fault; screen and camera are fine.
+C12,Xiaomi,Redmi Note 13 Pro 5G,22,23999,,,yes,cracked_glass,88.0,yes,no,yes,no,no,no,third_party,Cracked glass and the main camera will not focus.
+C13,Apple,iPhone 13,40,79900,,,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,service_centre,"Cracked glass, works normally; owner wants an official repair."
+C14,Apple,iPhone 13,40,79900,,,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,third_party,"Same phone as C13, priced at a repair chain."
+C15,Apple,iPhone 15,24,79900,,,yes,ok,76.0,yes,yes,yes,no,no,no,service_centre,Battery health 76%; nothing else wrong.
+C16,Apple,iPhone 15,24,79900,,,yes,ok,76.0,yes,yes,yes,no,no,no,local,"Same phone as C15, priced at a local shop."
+C17,Samsung,Galaxy A06,48,9999,,,no,ok,,yes,yes,yes,no,yes,unknown,local,"Old phone, water damaged, does not switch on."
+C18,Xiaomi,Redmi 13 5G,30,13999,,,yes,ok,75.0,yes,yes,no,no,no,no,local,"Speaker and mic dead, battery weak."
+C19,Samsung,Galaxy A26 5G,6,24999,,,yes,ok,88.0,yes,yes,yes,yes,no,no,local,Only the back panel is cracked.
+C20,Samsung,Galaxy A56 5G,12,41999,,,yes,ok,88.0,yes,yes,yes,no,no,no,local,Nothing wrong; owner just upgraded.
