@@ -20,7 +20,7 @@ git --version
 cd D:\
 git clone https://github.com/NDS50/UltraMine.git
 cd UltraMine
-git checkout all-frontend
+git checkout main
 ```
 
 ## 3. Set up a virtual environment and install the packages

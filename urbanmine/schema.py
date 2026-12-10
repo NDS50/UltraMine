@@ -84,6 +84,17 @@ PRICE_COLUMNS = [
 ]
 
 PARTS = ("screen", "battery", "charging_port", "back_panel", "camera", "speaker_mic", "board")
+PART_LABELS = {
+    "screen": "screen", "battery": "battery", "charging_port": "charging port", "back_panel": "back panel",
+    "camera": "camera", "speaker_mic": "speaker and mic", "board": "main board",
+}
+# Faults that lower the as-is price (keys of params["asis_discount"]).
+CONDITION_LABELS = {
+    "cracked_glass": "cracked glass", "display_dead": "dead display", "battery_worn": "worn battery",
+    "no_power": "does not power on", "charging_port": "faulty charging port", "camera": "faulty camera",
+    "speaker_mic": "faulty speaker or mic", "back_panel": "damaged back panel", "water_damage": "water damage",
+    "board_fault": "board fault",
+}
 TIERS = ("budget", "mid", "premium")
 SCREEN_STATES = ("ok", "cracked_glass", "display_dead")
 

@@ -52,7 +52,7 @@ data/
 config/params.json      Model settings (discounts, success rates, uncertainty)
 docs/                   Study write-up, explainer.html, presentation notes
 tests/test_model.py     Model tests
-ReValtrix/FRONTEND_GUIDE.md   The front-end brief this screen follows
+docs/FRONTEND_GUIDE.md   The front-end brief this screen follows
 ```
 
 ## What the screen has

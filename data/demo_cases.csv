@@ -1,5 +1,5 @@
 case_id,title,note,brand,model,age_months,launch_price_inr,working_used_price_inr,weight_g,powers_on,screen,battery_health_pct,charging_port_ok,camera_ok,speaker_mic_ok,back_panel_damaged,water_damage,board_fault,repair_channel
-redmi_cracked,Redmi Note 13 5G,"Cracked glass, works normally. Switch the repair channel and watch the repair value move.",Xiaomi,Redmi Note 13 5G,12,17999,12800,175,yes,cracked_glass,88,yes,yes,yes,no,no,no,service_centre
-no_faults,Galaxy A16 5G,No faults at all. A clean working phone.,Samsung,Galaxy A16 5G,18,18999,10500,200,yes,ok,90,yes,yes,yes,no,no,no,local
+redmi_cracked,Redmi Note 13 5G,"Cracked glass, works normally. Compare the three repair channels, then set the cracked-glass discount to 50% under Assumption.",Xiaomi,Redmi Note 13 5G,12,17999,12800,175,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,local
+no_faults,Galaxy A16 5G,No faults at all. A clean working phone.,Samsung,Galaxy A16 5G,18,18999,10500,200,yes,ok,90.0,yes,yes,yes,no,no,no,local
 dead_board,Galaxy A06,"Won't power on, board not checked yet.",Samsung,Galaxy A06,30,9999,4500,189,no,ok,,yes,yes,yes,no,no,unknown,local
-iphone_cracked,iPhone 13,"Cracked glass, works normally. Compare the Apple service centre with a repair chain.",Apple,iPhone 13,40,79900,30000,174,yes,cracked_glass,88,yes,yes,yes,no,no,no,service_centre
+iphone_cracked,iPhone 13,"Cracked glass, works normally. Compare the Apple service centre with a repair chain.",Apple,iPhone 13,40,79900,30000,174,yes,cracked_glass,88.0,yes,yes,yes,no,no,no,service_centre

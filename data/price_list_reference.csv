@@ -1,0 +1,93 @@
+tier,part,new_part_cost_inr,used_part_resale_inr,labour_inr,source_shop,quote_date,channel,brand,model
+budget,screen,8248,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A06
+budget,back_panel,637,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A06
+budget,board,6242,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A06
+mid,screen,4649,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A16 5G
+mid,back_panel,590,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A16 5G
+mid,board,16131,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A16 5G
+mid,battery,1912,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A16 5G
+mid,screen,5806,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A26 5G
+mid,back_panel,909,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A26 5G
+mid,board,23305,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A26 5G
+premium,screen,9924,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A36 5G
+premium,back_panel,1841,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A36 5G
+premium,board,11411,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A36 5G
+premium,battery,2124,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A36 5G
+premium,screen,6372,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A55 5G
+premium,back_panel,1392,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A55 5G
+premium,board,15576,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A55 5G
+premium,battery,2112,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A55 5G
+premium,screen,5865,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A56 5G
+premium,back_panel,1381,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A56 5G
+premium,board,16579,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A56 5G
+premium,battery,1817,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A56 5G
+budget,board,6799,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi 13 5G
+budget,screen,1999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi 13 5G
+budget,battery,699,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi 13 5G
+budget,back_panel,599,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi 13 5G
+budget,charging_port,299,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi 13 5G
+mid,board,10999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,screen,3199,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,battery,1299,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,camera,899,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,back_panel,399,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,charging_port,299,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 5G
+mid,battery,1099,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+mid,board,9899,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+mid,screen,3999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+mid,camera,2699,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+mid,back_panel,899,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+mid,charging_port,599,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Redmi Note 13 Pro 5G
+premium,back_panel,2999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,camera,3799,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,board,28919,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,screen,8999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,charging_port,1999,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,battery,1459,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+premium,speaker_mic,399,,,Xiaomi official price list,2026-12-08,service_centre,Xiaomi,Xiaomi 14
+budget,battery,999,,413.0,realme official price list,2026-12-08,service_centre,realme,realme C65 5G
+budget,screen,2699,,413.0,realme official price list,2026-12-08,service_centre,realme,realme C65 5G
+budget,board,7699,,413.0,realme official price list,2026-12-08,service_centre,realme,realme C65 5G
+budget,camera,599,,413.0,realme official price list,2026-12-08,service_centre,realme,realme C65 5G
+budget,back_panel,990,,413.0,realme official price list,2026-12-08,service_centre,realme,realme C65 5G
+mid,battery,1490,,413.0,realme official price list,2026-12-08,service_centre,realme,realme 12 Pro 5G
+mid,screen,6999,,413.0,realme official price list,2026-12-08,service_centre,realme,realme 12 Pro 5G
+mid,camera,890,,413.0,realme official price list,2026-12-08,service_centre,realme,realme 12 Pro 5G
+mid,board,12599,,413.0,realme official price list,2026-12-08,service_centre,realme,realme 12 Pro 5G
+mid,back_panel,1390,,413.0,realme official price list,2026-12-08,service_centre,realme,realme 12 Pro 5G
+budget,board,7000,,295.0,vivo official price list,2026-12-08,service_centre,vivo,vivo T4x 5G
+budget,screen,3000,,295.0,vivo official price list,2026-12-08,service_centre,vivo,vivo T4x 5G
+budget,back_panel,1260,,295.0,vivo official price list,2026-12-08,service_centre,vivo,vivo T4x 5G
+budget,camera,1240,,295.0,vivo official price list,2026-12-08,service_centre,vivo,vivo T4x 5G
+budget,battery,1360,,295.0,vivo official price list,2026-12-08,service_centre,vivo,vivo T4x 5G
+premium,battery,9900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 13
+premium,back_panel,41900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 13
+premium,camera,18900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 13
+premium,screen,27900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 13
+premium,battery,10900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 14
+premium,back_panel,16900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 14
+premium,camera,18900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 14
+premium,screen,27900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 14
+premium,battery,10900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 15
+premium,back_panel,16900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 15
+premium,camera,18900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 15
+premium,screen,27900,,0.0,Apple official price list,2026-12-08,service_centre,Apple,iPhone 15
+mid,screen,3977,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A15 5G
+mid,back_panel,767,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A15 5G
+mid,board,25889,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A15 5G
+mid,battery,1864,,,Samsung official price list,2026-12-08,service_centre,Samsung,Galaxy A15 5G
+budget,screen,2399,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi 13 5G
+budget,battery,1999,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi 13 5G
+mid,screen,5899,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi Note 13 5G
+mid,battery,2399,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi Note 13 5G
+mid,screen,8099,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi Note 13 Pro 5G
+mid,battery,2499,,0.0,Cashify (Pune price),2026-12-08,third_party,Xiaomi,Redmi Note 13 Pro 5G
+mid,screen,4499,,0.0,Cashify (Pune price),2026-12-08,third_party,Samsung,Galaxy A15 5G
+mid,battery,1799,,0.0,Cashify (Pune price),2026-12-08,third_party,Samsung,Galaxy A15 5G
+premium,screen,8999,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 13
+premium,battery,3499,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 13
+premium,camera,6999,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 13
+premium,screen,9999,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 14
+premium,battery,3999,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 14
+premium,screen,10999,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 15
+premium,battery,3499,,0.0,Cashify (Pune price),2026-12-08,third_party,Apple,iPhone 15
