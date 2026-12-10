@@ -1,0 +1,19 @@
+# UrbanMine theme: the shop bill-book of docs/explainer.html (see ReValtrix/FRONTEND_GUIDE.md).
+# Offline: fonts are served from ./static, no CDN, no usage stats.
+
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2e3282"
+backgroundColor = "#f5efe0"
+secondaryBackgroundColor = "#ece3cc"
+textColor = "#211f1a"
+font = "sans serif"
