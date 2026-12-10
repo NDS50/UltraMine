@@ -19,7 +19,6 @@ from ui import render
 from ui.text import T
 from urbanmine import Device, PriceList, load_params, recommend
 from urbanmine.recyclers import load_recyclers
-from urbanmine.report import card
 from urbanmine.schema import CHANNEL_LABELS, CHANNELS
 
 ROOT = Path(__file__).resolve().parent
@@ -162,11 +161,13 @@ with check_tab:
             st.markdown(render.why(*render.split_notes(rec)), unsafe_allow_html=True)
 
             label(T["print_heading"])
-            slip = card(f"{device.brand} {device.model}".strip() or "phone", device, rec)
+            # the HTML page shows the placeholder warning as its own box, so its text leaves it out
+            slip = render.slip(device, rec, placeholder)
             a, b = st.columns(2)
-            a.download_button(T["print_html"], render.printable(slip, placeholder), file_name="urbanmine_slip.html",
+            a.download_button(T["print_html"], render.printable(render.slip(device, rec, False), placeholder),
+                              file_name="urbanmine_slip.html",
                               mime="text/html", width="stretch")
-            b.download_button(T["print_md"], slip, file_name="urbanmine_slip.md", mime="text/markdown", width="stretch")
+            b.download_button(T["print_md"], slip, file_name="urbanmine_slip.txt", mime="text/plain", width="stretch")
 
     # ---------- the main finding: who repairs changes the answer ----------
     if rec is not None:

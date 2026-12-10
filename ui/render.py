@@ -152,12 +152,44 @@ def panel(kind: str, body: str, title: str = "") -> str:
     return f'<div class="um-{kind}">{head}<p>{escape(body)}</p></div>'
 
 
-def printable(card_text: str, placeholder: bool) -> str:
-    """Stand-alone one-page slip around report.card(), with the hand font embedded so it prints offline."""
+def slip(device, rec, placeholder: bool) -> str:
+    """Plain-text customer slip with the same content as report.card(), in Indian rupees."""
+    phone = f"{device.brand} {device.model}".strip() or T["slip_unnamed"]
+    best = rec.estimates[rec.best]
+    if rec.uncertain:
+        verdict = f"{T['verdict_close']} {T['verdict_leaning']}: {ROUTE_LABELS[rec.best]}, {inr(best.p50)}."
+    else:
+        verdict = f"{T['verdict_recommended']}: {ROUTE_LABELS[rec.best]}, {inr(best.p50)}."
+    lines = [f"{T['slip_phone']}: {phone}", ""]
+    if placeholder:
+        lines += [T["slip_placeholder"], ""]
+    lines += [
+        verdict,
+        T["verdict_range"].format(low=inr(best.p10), high=inr(best.p90)) + ".",
+        T["verdict_runs"].format(n=runs(rec.confidence)) + ".",
+        T["verdict_channel"].format(channel=CHANNEL_LABELS[rec.channel]) + ".",
+        "",
+    ]
+    width = max(len(label) for label in ROUTE_LABELS.values()) + 2
+    cols = T["slip_cols"]
+    lines.append(cols[0].ljust(width) + "".join(c.rjust(11) for c in cols[1:]))
+    for r in ROUTES:
+        e = rec.estimates[r]
+        cells = ([inr(e.p10), inr(e.p50), inr(e.p90), T["slip_runs"].format(n=runs(e.p_best))] if e.feasible
+                 else ["", "", "", T["slip_not_possible"]])
+        lines.append(ROUTE_LABELS[r].ljust(width) + "".join(c.rjust(11) for c in cells))
+    why, notes = split_notes(rec)
+    lines += ["", T["why_heading"] + ":"] + [f"- {line}" for line in why]
+    if notes:
+        lines += ["", T["notes_heading"] + ":"] + [f"- {n}" for n in notes]
+    return "\n".join(lines) + "\n"
+
+
+def printable(slip_text: str, placeholder: bool) -> str:
+    """Stand-alone one-page slip, with the hand font embedded so it prints offline."""
     font = base64.b64encode((FONTS / "CourierPrime-400.woff2").read_bytes()).decode()
     bold = base64.b64encode((FONTS / "CourierPrime-700.woff2").read_bytes()).decode()
-    note = ('<p class="ph">PLACEHOLDER PRICES: not real quotes. Do not hand this to a customer.</p>'
-            if placeholder else "")
+    note = f'<p class="ph">{escape(T["slip_placeholder"])}</p>' if placeholder else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>UrbanMine slip</title>
 <style>
 @font-face{{font-family:"Courier Prime";src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:400}}
@@ -167,4 +199,4 @@ h1{{font-size:28px;border-bottom:3px double #111;padding-bottom:6px;margin:0 0 1
 pre{{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.45}}
 .ph{{border:2px dashed #111;padding:6px 10px;font-weight:700}}
 @page{{margin:16mm}}
-</style></head><body><h1>UrbanMine</h1>{note}<pre>{escape(card_text)}</pre></body></html>"""
+</style></head><body><h1>UrbanMine</h1>{note}<pre>{escape(slip_text)}</pre></body></html>"""
