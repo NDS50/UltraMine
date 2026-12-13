@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · {{page_title}}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/views.css">
+<script type="module" src="/assets/js/design-system.js"></script>
+</head>
+<body>
+<!-- A page for the team, not for judges: every component of the screen, drawn with live answers from the model.
+     Its own headings are in English here on purpose; the screen text it shows still comes from ui/text.py. -->
+<header class="masthead">
+  <div class="masthead__inner wrap">
+    <a class="wordmark" href="/">{{page_title}}</a>
+    <nav class="nav" aria-label="{{nav_label}}">
+      <a class="nav__link" href="/#/check">{{tab_check}}</a>
+      <a class="nav__link" href="/#/how">{{nav_how}}</a>
+      <a class="nav__link" href="/#/prices">{{tab_prices}}</a>
+    </nav>
+  </div>
+</header>
+{{!banner}}
+
+<main id="main" class="wrap ds">
+  <header class="view-head ds__head">
+    <p class="eyebrow">Internal · design system</p>
+    <h1 class="view-head__title">Design system</h1>
+    <p class="view-head__lede">Scientific museum × technology laboratory. Tokens, type and every component of the screen.
+      The answer components below are drawn from the model just now, never from sample numbers.</p>
+  </header>
+
+  <section class="ds__section" aria-labelledby="ds-colour">
+    <h2 class="block__title" id="ds-colour">Colour</h2>
+    <p class="block__help">Each accent has one job. Contrast is measured live from the tokens in tokens.css (WCAG ratio).</p>
+    <ul class="ds__swatches" id="ds-swatches"></ul>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-type">
+    <h2 class="block__title" id="ds-type">Type</h2>
+    <div class="ds__type">
+      <div><p class="eyebrow">Display · Bebas Neue · headings and route names</p>
+        <p class="ds__display">One damaged phone</p></div>
+      <div><p class="eyebrow">Interface · Inter · reading text and labels</p>
+        <p class="ds__ui">Describe the phone and its faults, and pick who would do the repair.</p></div>
+      <div><p class="eyebrow">Technical · IBM Plex Mono · money, runs, measurements</p>
+        <p class="ds__mono">₹1,20,000 · −₹4,004 · wins in 57 of 100 runs</p></div>
+    </div>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-controls">
+    <h2 class="block__title" id="ds-controls">Controls</h2>
+    <div class="ds__grid">
+      <div>
+        <p class="eyebrow">Buttons (appearance only)</p>
+        <div class="actions" style="margin-top:var(--s-3)">
+          <span class="btn btn--primary">Primary</span>
+          <span class="btn btn--quiet">Quiet</span>
+          <span class="btn btn--small">Small</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ds-field">Number field</label>
+        <input id="ds-field" type="number" value="12800" min="0" max="300000">
+        <p class="field__help">Values are written in mono.</p>
+      </div>
+      <fieldset class="group">
+        <legend class="group__label">Single choice</legend>
+        <div class="segmented">
+          <label class="option"><input type="radio" name="ds-seg" checked><span class="option__face">Works fine</span></label>
+          <label class="option"><input type="radio" name="ds-seg"><span class="option__face">Glass cracked</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend class="group__label">Faults (several)</legend>
+        <div class="chips">
+          <label class="option option--fault"><input type="checkbox" checked><span class="option__face">Charging port</span></label>
+          <label class="option option--fault"><input type="checkbox"><span class="option__face">Camera</span></label>
+        </div>
+      </fieldset>
+      <div class="group">
+        <label class="group__label" for="ds-slider">Slider</label>
+        <div class="range"><input class="slider" id="ds-slider" type="range" min="0" max="100" value="60"><output for="ds-slider">60%</output></div>
+      </div>
+      <div>
+        <p class="eyebrow">Status badges</p>
+        <p style="display:flex;gap:var(--s-2);margin-top:var(--s-3)">
+          <span class="badge badge--ok">{{status_ok}}</span><span class="badge badge--old">{{status_old}}</span><span class="badge badge--undated">{{status_undated}}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-answer">
+    <h2 class="block__title" id="ds-answer">The answer</h2>
+    <p class="block__help" id="ds-answer-note"></p>
+    <div class="ds__pair">
+      <div><p class="eyebrow">Recommended</p><article class="placard" id="ds-ok"></article></div>
+      <div><p class="eyebrow">Too close to call</p><article class="placard" id="ds-close"></article></div>
+    </div>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-instrument">
+    <h2 class="block__title" id="ds-instrument">Four routes on one scale</h2>
+    <div class="instrument" id="ds-routes"></div>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-plates-title">
+    <h2 class="block__title" id="ds-plates-title">Channel plates</h2>
+    <ol class="plates" id="ds-plates"></ol>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-notes-title">
+    <h2 class="block__title" id="ds-notes-title">Why, and price notes</h2>
+    <ol class="why" id="ds-why"></ol>
+    <aside class="marginalia" id="ds-notes" hidden><h3>{{notes_heading}}</h3><div class="marginalia__list"></div></aside>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-panels">
+    <h2 class="block__title" id="ds-panels">Panels and states</h2>
+    <div class="ds__grid">
+      <p class="panel panel--note">{{compare_same}}</p>
+      <div id="ds-recyclers"></div>
+      <div class="panel panel--error"><h3 class="panel__title">{{error_offline_heading}}</h3><p>{{error_offline}}</p></div>
+    </div>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-cases-title">
+    <h2 class="block__title" id="ds-cases-title">Saved phones and route tags</h2>
+    <ul class="cases ds__cases" id="ds-cases"></ul>
+    <ol class="specimen__routes ds__tags">
+      <li class="tag"><span class="tag__no">01</span>{{route_repair}}</li>
+      <li class="tag"><span class="tag__no">02</span>{{route_asis}}</li>
+      <li class="tag"><span class="tag__no">03</span>{{route_parts}}</li>
+      <li class="tag"><span class="tag__no">04</span>{{route_recycle}}</li>
+    </ol>
+  </section>
+
+  <section class="ds__section" aria-labelledby="ds-register-title">
+    <h2 class="block__title" id="ds-register-title">Register</h2>
+    <div class="register-wrap"><table class="register"><thead><tr id="ds-register-head"></tr></thead><tbody id="ds-register"></tbody></table></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><p>{{footer}}</p></div></footer>
+</body>
+</html>

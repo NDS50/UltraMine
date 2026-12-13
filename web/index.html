@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="theme-color" content="#183D32">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/static/fonts/Inter-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/BebasNeue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/IBMPlexMono-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/views.css">
+<script type="module" src="/assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{skip_link}}</a>
+
+<header class="masthead">
+  <div class="masthead__inner wrap">
+    <a class="wordmark" href="#/">{{page_title}}</a>
+    <nav class="nav" aria-label="{{nav_label}}">
+      <a class="nav__link" href="#/check" data-nav="check">{{tab_check}}</a>
+      <a class="nav__link" href="#/how" data-nav="home">{{nav_how}}</a>
+      <a class="nav__link" href="#/prices" data-nav="prices">{{tab_prices}}</a>
+    </nav>
+  </div>
+</header>
+{{!banner}}
+<noscript><p class="panel panel--error wrap">{{noscript}}</p></noscript>
+
+<main id="main" tabindex="-1">
+
+<!-- ======================= HOME: the exhibition ======================= -->
+<div class="view view--home" data-view="home" data-title="{{nav_how}}">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="eyebrow">{{hero_eyebrow}}</p>
+      <h1 class="hero__title" id="hero-title" tabindex="-1">{{hero_title}}</h1>
+      <p class="hero__lede">{{hero_lede}}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--large" href="#/check">{{hero_cta}}</a>
+        <a class="btn btn--quiet btn--large" href="#/how">{{hero_cta_how}}</a>
+      </div>
+    </div>
+
+    <figure class="specimen hero__figure">
+      <div class="specimen__plate">
+        <div class="specimen__grid">
+          <ul class="specimen__labels specimen__labels--left" aria-hidden="true">
+            <li class="fade" style="--y:5.92%;--d:900">{{fig_speaker}}</li>
+            <li class="fade" style="--y:50%;--d:1140">{{fig_screen}}</li>
+            <li class="fade" style="--y:73.33%;--d:1300">{{fig_back}}</li>
+          </ul>
+          <svg class="specimen__phone" viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+            <rect class="ph-fill fade" style="--d:250" x="40" y="10" width="120" height="260" rx="20"/>
+            <rect class="ph-screen fade" style="--d:350" x="50" y="26" width="100" height="228" rx="10"/>
+            <rect class="ph-outline draw" pathLength="1" x="40" y="10" width="120" height="260" rx="20"/>
+            <g class="fade" style="--d:450">
+              <rect class="ph-detail" x="82" y="16" width="36" height="3.5" rx="1.75"/>
+              <circle class="ph-detail" cx="100" cy="36" r="4"/>
+              <rect class="ph-detail" x="160" y="70" width="3" height="34" rx="1.5"/>
+              <rect class="ph-detail" x="160" y="112" width="3" height="20" rx="1.5"/>
+              <rect class="ph-detail" x="88" y="259" width="24" height="4.5" rx="2.25"/>
+              <circle class="ph-detail" cx="72" cy="261.25" r="1.4"/><circle class="ph-detail" cx="78" cy="261.25" r="1.4"/>
+              <circle class="ph-detail" cx="84" cy="261.25" r="1.4"/><circle class="ph-detail" cx="116" cy="261.25" r="1.4"/>
+              <circle class="ph-detail" cx="122" cy="261.25" r="1.4"/><circle class="ph-detail" cx="128" cy="261.25" r="1.4"/>
+            </g>
+            <g class="ph-xray fade" style="--d:550">
+              <rect x="60" y="50" width="80" height="56" rx="4"/>
+              <rect x="68" y="58" width="22" height="16"/>
+              <rect x="96" y="58" width="36" height="10"/>
+              <rect x="96" y="74" width="16" height="22"/>
+              <rect x="64" y="118" width="72" height="118" rx="5"/>
+              <rect x="90" y="114" width="20" height="4"/>
+            </g>
+            <path class="lead draw" style="--d:700" pathLength="1" d="M82 17.75H0"/>
+            <path class="lead draw" style="--d:780" pathLength="1" d="M104 36H200"/>
+            <path class="lead draw" style="--d:860" pathLength="1" d="M140 78H200"/>
+            <path class="lead draw" style="--d:940" pathLength="1" d="M58 150H0"/>
+            <path class="lead draw" style="--d:1020" pathLength="1" d="M136 177H200"/>
+            <path class="lead draw" style="--d:1100" pathLength="1" d="M40 220H0"/>
+            <path class="lead draw" style="--d:1180" pathLength="1" d="M112 263.5L126 284H200"/>
+            <g class="fade" style="--d:700">
+              <circle class="lead-dot" cx="82" cy="17.75" r="2.2"/><circle class="lead-dot" cx="104" cy="36" r="2.2"/>
+              <circle class="lead-dot" cx="140" cy="78" r="2.2"/><circle class="lead-dot" cx="58" cy="150" r="2.2"/>
+              <circle class="lead-dot" cx="136" cy="177" r="2.2"/><circle class="lead-dot" cx="40" cy="220" r="2.2"/>
+              <circle class="lead-dot" cx="112" cy="263.5" r="2.2"/>
+            </g>
+            <path class="lead draw" style="--d:1300" pathLength="1" d="M100 263.5V300"/>
+          </svg>
+          <ul class="specimen__labels specimen__labels--right" aria-hidden="true">
+            <li class="fade" style="--y:12%;--d:980">{{fig_camera}}</li>
+            <li class="fade" style="--y:26%;--d:1060">{{fig_board}}</li>
+            <li class="fade" style="--y:59%;--d:1220">{{fig_battery}}</li>
+            <li class="fade" style="--y:94.67%;--d:1380">{{fig_port}}</li>
+          </ul>
+        </div>
+        <svg class="specimen__branches fade" style="--d:1450" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="branch" d="M50 0V10M12.5 10H87.5M12.5 10V24M37.5 10V24M62.5 10V24M87.5 10V24"/>
+        </svg>
+        <ol class="specimen__routes">
+          <li class="tag fade" style="--d:1550"><span class="tag__no">01</span>{{route_repair}}</li>
+          <li class="tag fade" style="--d:1610"><span class="tag__no">02</span>{{route_asis}}</li>
+          <li class="tag fade" style="--d:1670"><span class="tag__no">03</span>{{route_parts}}</li>
+          <li class="tag fade" style="--d:1730"><span class="tag__no">04</span>{{route_recycle}}</li>
+        </ol>
+      </div>
+      <figcaption class="figcaption">{{hero_fig}}</figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="routes" aria-labelledby="four-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">{{four_eyebrow}}</p>
+      <h2 class="section__title" id="four-title">{{four_title}}</h2>
+      <p class="section__lede">{{four_lede}}</p>
+    </header>
+    <ol class="four__list">
+      <li class="exhibit reveal">
+        <p class="exhibit__no">01</p>
+        <h3 class="exhibit__title">{{route_repair}}</h3>
+        <dl class="exhibit__facts"><dt>{{four_means}}</dt><dd>{{repair_means}}</dd><dt>{{four_valued}}</dt><dd>{{repair_valued}}</dd></dl>
+      </li>
+      <li class="exhibit reveal">
+        <p class="exhibit__no">02</p>
+        <h3 class="exhibit__title">{{route_asis}}</h3>
+        <dl class="exhibit__facts"><dt>{{four_means}}</dt><dd>{{asis_means}}</dd><dt>{{four_valued}}</dt><dd>{{asis_valued}}</dd></dl>
+      </li>
+      <li class="exhibit reveal">
+        <p class="exhibit__no">03</p>
+        <h3 class="exhibit__title">{{route_parts}}</h3>
+        <dl class="exhibit__facts"><dt>{{four_means}}</dt><dd>{{parts_means}}</dd><dt>{{four_valued}}</dt><dd>{{parts_valued}}</dd></dl>
+      </li>
+      <li class="exhibit reveal">
+        <p class="exhibit__no">04</p>
+        <h3 class="exhibit__title">{{route_recycle}}</h3>
+        <dl class="exhibit__facts"><dt>{{four_means}}</dt><dd>{{recycle_means}}</dd><dt>{{four_valued}}</dt><dd>{{recycle_valued}}</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="wrap how__grid">
+      <div>
+        <header class="section__head reveal">
+          <p class="eyebrow">{{how_eyebrow}}</p>
+          <h2 class="section__title" id="how-title" tabindex="-1">{{how_title}}</h2>
+          <p class="section__lede">{{how_lede}}</p>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><span class="steps__no">01</span><h3>{{how_1_title}}</h3><p>{{how_1_body}}</p></li>
+          <li class="reveal"><span class="steps__no">02</span><h3>{{how_2_title}}</h3><p>{{how_2_body}}</p></li>
+          <li class="reveal"><span class="steps__no">03</span><h3>{{how_3_title}}</h3><p>{{how_3_body}}</p></li>
+          <li class="reveal"><span class="steps__no">04</span><h3>{{how_4_title}}</h3><p>{{how_4_body}}</p></li>
+          <li class="reveal"><span class="steps__no">05</span><h3>{{how_5_title}}</h3><p>{{how_5_body}}</p></li>
+          <li class="reveal"><span class="steps__no">06</span><h3>{{how_6_title}}</h3><p>{{how_6_body}}</p></li>
+        </ol>
+      </div>
+      <figure class="explode" id="explode">
+        <div class="explode__grid">
+          <svg class="explode__svg" viewBox="0 0 340 470" aria-hidden="true" focusable="false">
+            <g class="layer" style="--i:3" transform="translate(0 264)">
+              <g transform="translate(0 6)"><g transform="matrix(.866 .5 -.866 .5 200.5 20)"><rect class="slab-edge" width="110" height="220" rx="12"/></g></g>
+              <g transform="matrix(.866 .5 -.866 .5 200.5 20)">
+                <rect class="slab" width="110" height="220" rx="12"/>
+                <rect class="slab" x="10" y="10" width="38" height="58" rx="10"/>
+                <circle class="slab-lens" cx="29" cy="28" r="9"/>
+                <circle class="slab-lens" cx="29" cy="51" r="9"/>
+              </g>
+              <path class="lead" d="M295.8 75H340"/><circle class="lead-dot" cx="295.8" cy="75" r="2.4"/>
+            </g>
+            <g class="layer" style="--i:2" transform="translate(0 176)">
+              <g transform="translate(0 4)"><g transform="matrix(.866 .5 -.866 .5 200.5 20)">
+                <rect class="slab-edge" x="8" y="8" width="94" height="72" rx="4"/>
+                <rect class="slab-edge" x="14" y="92" width="82" height="116" rx="6"/>
+              </g></g>
+              <g transform="matrix(.866 .5 -.866 .5 200.5 20)">
+                <rect class="slab-board" x="8" y="8" width="94" height="72" rx="4"/>
+                <rect class="slab-ink" x="52" y="16" width="40" height="12" rx="1"/>
+                <rect class="slab-ink" x="52" y="36" width="20" height="30" rx="1"/>
+                <rect class="slab-ink" x="78" y="40" width="16" height="16" rx="1"/>
+                <circle class="slab-lens" cx="27" cy="27" r="9"/>
+                <circle class="slab-lens" cx="27" cy="55" r="9"/>
+                <rect class="slab-battery" x="14" y="92" width="82" height="116" rx="6"/>
+                <rect class="slab-ink" x="45" y="86" width="20" height="5" rx="1"/>
+              </g>
+              <path class="lead" d="M281.9 75H340"/><circle class="lead-dot" cx="281.9" cy="75" r="2.4"/>
+            </g>
+            <g class="layer" style="--i:1" transform="translate(0 88)">
+              <g transform="translate(0 6)"><g transform="matrix(.866 .5 -.866 .5 200.5 20)"><rect class="slab-edge" width="110" height="220" rx="12"/></g></g>
+              <g transform="matrix(.866 .5 -.866 .5 200.5 20)">
+                <rect class="slab" width="110" height="220" rx="12"/>
+                <rect class="slab-hole" x="7" y="7" width="96" height="206" rx="8"/>
+                <rect class="slab-ink" x="41" y="214" width="28" height="4" rx="2"/>
+                <circle class="slab-ink" cx="28" cy="216" r="1.6"/><circle class="slab-ink" cx="33" cy="216" r="1.6"/>
+                <circle class="slab-ink" cx="77" cy="216" r="1.6"/><circle class="slab-ink" cx="82" cy="216" r="1.6"/>
+              </g>
+              <path class="lead" d="M295.8 75H340"/><circle class="lead-dot" cx="295.8" cy="75" r="2.4"/>
+            </g>
+            <g class="layer" style="--i:0" transform="translate(0 0)">
+              <g transform="translate(0 6)"><g transform="matrix(.866 .5 -.866 .5 200.5 20)"><rect class="slab-edge" width="110" height="220" rx="12"/></g></g>
+              <g transform="matrix(.866 .5 -.866 .5 200.5 20)">
+                <rect class="slab" width="110" height="220" rx="12"/>
+                <rect class="slab-display" x="6" y="9" width="98" height="203" rx="7"/>
+                <rect class="slab-ink" x="40" y="3.5" width="30" height="2.4" rx="1.2"/>
+              </g>
+              <path class="lead" d="M295.8 75H340"/><circle class="lead-dot" cx="295.8" cy="75" r="2.4"/>
+            </g>
+          </svg>
+          <ul class="explode__labels" aria-hidden="true">
+            <li style="--y:15.96%">{{layer_screen}}</li>
+            <li style="--y:34.68%">{{layer_frame}}</li>
+            <li style="--y:53.4%">{{layer_board}}</li>
+            <li style="--y:72.13%">{{layer_back}}</li>
+          </ul>
+        </div>
+        <figcaption class="figcaption">{{how_fig}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="finding" id="finding" aria-labelledby="finding-title">
+    <svg class="torn torn--top" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22V10L38 14L69 7L113 13L140 4L192 12L225 7L266 14L295 6L341 12L376 8L416 15L446 6L495 14L521 9L566 15L603 8L636 16L686 10L714 14L757 6L796 15L827 9L874 14L908 7L950 15L979 11L1023 17L1059 9L1100 16L1137 10L1170 14L1200 8V22Z"/></svg>
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">{{finding_eyebrow}}</p>
+        <h2 class="section__title" id="finding-title">{{finding_title}}</h2>
+        <p class="section__lede" id="finding-lede"></p>
+      </header>
+      <ol class="finding__plates" id="finding-plates" aria-live="polite"></ol>
+      <div class="finding__foot">
+        <p class="finding__more">{{finding_more}}</p>
+        <button class="btn btn--light btn--large" type="button" id="finding-open" hidden>{{finding_open}}</button>
+      </div>
+    </div>
+    <svg class="torn torn--bottom" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22V12L41 8L77 15L120 9L151 16L199 10L233 15L270 7L301 13L349 8L381 16L420 9L452 14L499 6L530 13L571 8L606 15L644 9L690 16L722 8L761 14L801 7L835 15L880 10L913 16L955 8L986 13L1029 6L1063 14L1104 9L1141 15L1172 10L1200 13V22Z"/></svg>
+  </section>
+
+  <section class="section wrap" aria-labelledby="honest-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">{{honest_eyebrow}}</p>
+      <h2 class="section__title" id="honest-title">{{honest_title}}</h2>
+    </header>
+    <ul class="honest__list">
+      <li class="reveal"><h3>{{honest_1_title}}</h3><p>{{honest_1_body}}</p></li>
+      <li class="reveal"><h3>{{honest_2_title}}</h3><p>{{honest_2_body}}</p></li>
+      <li class="reveal"><h3>{{honest_3_title}}</h3><p>{{honest_3_body}}</p></li>
+      <li class="reveal"><h3>{{honest_4_title}}</h3><p>{{honest_4_body}}</p></li>
+    </ul>
+    <p class="honest__more"><a href="#/prices">{{honest_link}}</a></p>
+  </section>
+
+  <section class="section wrap closing" aria-labelledby="closing-title">
+    <h2 class="section__title" id="closing-title">{{closing_title}}</h2>
+    <p class="section__lede">{{closing_lede}}</p>
+    <ul class="closing__cases" id="closing-cases"></ul>
+    <a class="btn btn--primary btn--large" href="#/check">{{hero_cta}}</a>
+  </section>
+</div>
+
+<!-- ======================= CHECK A PHONE: the tool ======================= -->
+<div class="view view--check" data-view="check" data-title="{{tab_check}}" hidden>
+  <div class="wrap check">
+    <header class="check__head">
+      <h1 class="check__title" tabindex="-1">{{tab_check}}</h1>
+      <p class="check__lede">{{check_lede}}</p>
+    </header>
+
+    <section class="drawer" aria-labelledby="cases-title">
+      <h2 class="drawer__title" id="cases-title">{{demo_heading}}</h2>
+      <ul class="cases" id="cases"></ul>
+      <p class="cases__note" id="case-note" role="status"></p>
+    </section>
+
+    <div class="tool">
+      <div class="tool__inputs">
+        <fieldset class="block">
+          <legend class="block__title"><span class="block__no" aria-hidden="true">01</span>{{channel_heading}}</legend>
+          <p class="block__help">{{channel_help}}</p>
+          <div class="choice-plates" id="channel-options"></div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend class="block__title"><span class="block__no" aria-hidden="true">02</span>{{phone_heading}}</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="f-brand">{{brand}}</label>
+              <input id="f-brand" type="text" data-key="brand" maxlength="60" autocomplete="off" spellcheck="false" list="brands">
+            </div>
+            <div class="field">
+              <label for="f-model">{{model}}</label>
+              <input id="f-model" type="text" data-key="model" maxlength="80" autocomplete="off" spellcheck="false" list="models">
+            </div>
+            <div class="field">
+              <label for="f-launch">{{launch}}</label>
+              <input id="f-launch" type="number" data-key="launch" data-money min="1000" max="300000" step="1" inputmode="numeric" required aria-describedby="f-launch-err">
+              <p class="field__error" id="f-launch-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-working">{{working}}</label>
+              <input id="f-working" type="number" data-key="working" data-money min="0" max="300000" step="1" inputmode="numeric" required aria-describedby="f-working-help f-working-err">
+              <p class="field__help" id="f-working-help">{{working_help}}</p>
+              <p class="field__error" id="f-working-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-age">{{age}}</label>
+              <input id="f-age" type="number" data-key="age" min="0" max="120" step="1" inputmode="numeric" required aria-describedby="f-age-err">
+              <p class="field__error" id="f-age-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-weight">{{weight}}</label>
+              <input id="f-weight" type="number" data-key="weight" min="80" max="400" step="1" inputmode="numeric" required aria-describedby="f-weight-err">
+              <p class="field__error" id="f-weight-err" hidden></p>
+            </div>
+          </div>
+          <datalist id="brands"></datalist>
+          <datalist id="models"></datalist>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend class="block__title"><span class="block__no" aria-hidden="true">03</span>{{checks_heading}}</legend>
+          <p class="block__help">{{checks_help}}</p>
+          <div class="checks">
+            <fieldset class="group checks__screen">
+              <legend class="group__label">{{screen}}</legend>
+              <div class="segmented" id="screen-options"></div>
+            </fieldset>
+            <fieldset class="group checks__faults">
+              <legend class="group__label">{{faults}}</legend>
+              <div class="chips" id="fault-options"></div>
+            </fieldset>
+            <fieldset class="group checks__board">
+              <legend class="group__label">{{board}}</legend>
+              <div class="segmented" id="board-options"></div>
+            </fieldset>
+            <div class="group checks__battery">
+              <label class="group__label" for="f-battery">{{battery}}</label>
+              <div class="range">
+                <input class="slider" id="f-battery" type="range" data-key="battery" min="0" max="100" step="1" aria-describedby="battery-off">
+                <output id="f-battery-out" for="f-battery"></output>
+              </div>
+              <p class="field__help" id="battery-off" hidden>{{battery_off}}</p>
+            </div>
+
+            <figure class="diagram checks__diagram">
+              <svg class="diagram__svg" id="diagram" viewBox="0 0 400 300" role="img" aria-label="">
+                <defs>
+                  <pattern id="dg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="6" height="6" fill="#F5E3C3"/><rect class="dg-hatch-line" width="2.4" height="6"/>
+                  </pattern>
+                </defs>
+                <g>
+                  <rect class="dg-body" x="40" y="10" width="120" height="260" rx="20"/>
+                  <rect class="dg-screen" id="dg-screen" x="50" y="26" width="100" height="228" rx="10"/>
+                  <path class="dg-cracks" id="dg-cracks" d="M62 64L94 100L86 132L118 170L104 230M94 100L134 84M86 132L60 150M118 170L140 212"/>
+                  <text class="dg-screen-text" id="dg-screen-text" x="100" y="144"></text>
+                  <g data-part="speaker"><ellipse class="dg-ring" cx="100" cy="18" rx="28" ry="10"/><rect class="dg-detail" x="82" y="16" width="36" height="3.5" rx="1.75"/></g>
+                  <g data-part="camera"><circle class="dg-ring" cx="100" cy="36" r="12"/><circle class="dg-detail" cx="100" cy="36" r="4"/></g>
+                  <g data-part="port"><ellipse class="dg-ring" cx="100" cy="261" rx="26" ry="11"/><rect class="dg-detail" x="88" y="259" width="24" height="4.5" rx="2.25"/></g>
+                  <rect class="dg-detail" x="160" y="70" width="3" height="34" rx="1.5"/>
+                  <rect class="dg-detail" x="160" y="112" width="3" height="20" rx="1.5"/>
+                  <path class="dg-water" data-show="water" d="M44 214q9-7 18 0t18 0t18 0t18 0t18 0t18 0t14 0"/>
+                </g>
+                <g transform="translate(200 0)">
+                  <g data-part="back">
+                    <rect class="dg-body" x="40" y="10" width="120" height="260" rx="20"/>
+                    <path class="dg-panel-cracks" data-show="back" d="M122 150L102 178L116 198L94 238M102 178L74 170M116 198L142 216"/>
+                  </g>
+                  <g data-part="camera">
+                    <rect class="dg-ring" x="45" y="18" width="54" height="74" rx="16"/>
+                    <rect class="dg-body" x="52" y="24" width="40" height="62" rx="10"/>
+                    <circle class="dg-detail" cx="72" cy="41" r="8"/>
+                    <circle class="dg-detail" cx="72" cy="68" r="8"/>
+                  </g>
+                  <g data-part="board">
+                    <rect class="dg-xray" x="102" y="24" width="48" height="76" rx="4"/>
+                    <text class="dg-unknown" id="dg-board-unknown" x="126" y="71">?</text>
+                  </g>
+                  <g data-part="battery">
+                    <rect class="dg-level" id="dg-level" x="60" y="114" width="80" height="124" rx="3"/>
+                    <rect class="dg-xray" x="56" y="110" width="88" height="132" rx="6"/>
+                  </g>
+                  <path class="dg-water" data-show="water" d="M44 214q9-7 18 0t18 0t18 0t18 0t18 0t18 0t14 0"/>
+                </g>
+              </svg>
+              <figcaption class="diagram__caption"><span class="eyebrow">{{condition_label}}</span> <span id="diagram-summary">{{condition_none}}</span></figcaption>
+            </figure>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="tool__answer" id="answer">
+        <div class="panel panel--error" id="problem" role="alert" hidden
+             data-offline-title="{{error_offline_heading}}" data-offline-text="{{error_offline}}">
+          <h2 class="panel__title" id="problem-title"></h2>
+          <p id="problem-text"></p>
+        </div>
+
+        <div id="answer-body">
+          <article class="placard" id="placard"></article>
+          <p class="sr-only" id="answer-live" aria-live="polite"></p>
+
+          <section class="assume" id="assume" aria-labelledby="assume-title" hidden>
+            <h2 class="assume__title" id="assume-title">{{assume_heading}}</h2>
+            <p class="assume__help">{{assume_help}}</p>
+            <div id="assume-list"></div>
+            <p class="assume__changed" id="assume-changed" role="status" hidden>{{assume_changed}}</p>
+          </section>
+
+          <section class="block" aria-labelledby="routes-title" style="margin-top:var(--s-6)">
+            <h2 class="block__title" id="routes-title">{{routes_heading}}</h2>
+            <p class="block__help">{{routes_help}}</p>
+            <div class="instrument" id="instrument"></div>
+            <p class="footnote">{{routes_footnote}}</p>
+          </section>
+
+          <section class="block" aria-labelledby="compare-title">
+            <h2 class="block__title" id="compare-title">{{compare_heading}}</h2>
+            <p class="block__help">{{compare_help}}</p>
+            <ol class="plates" id="plates" tabindex="-1"></ol>
+            <p class="panel panel--note" id="compare-same" hidden>{{compare_same}}</p>
+          </section>
+
+          <section class="block" aria-labelledby="why-title">
+            <h2 class="block__title" id="why-title">{{why_heading}}</h2>
+            <ol class="why" id="why"></ol>
+            <aside class="marginalia" id="notes" aria-labelledby="notes-title" hidden>
+              <h3 id="notes-title">{{notes_heading}}</h3>
+              <div class="marginalia__list"></div>
+            </aside>
+          </section>
+
+          <details class="recyclers" id="recyclers">
+            <summary id="recyclers-summary">{{recyclers_heading}}</summary>
+            <div class="recyclers__body" id="recyclers-body"></div>
+          </details>
+
+          <section class="block" aria-labelledby="slip-title" style="margin-top:var(--s-6)">
+            <h2 class="block__title" id="slip-title">{{print_heading}}</h2>
+            <div class="actions">
+              <button class="btn btn--primary" type="button" id="slip-html">{{print_html}}</button>
+              <button class="btn btn--quiet" type="button" id="slip-txt">{{print_md}}</button>
+              <button class="btn btn--quiet" type="button" id="print">{{print_button}}</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= WHERE THE PRICES COME FROM: the register ======================= -->
+<div class="view view--prices" data-view="prices" data-title="{{tab_prices}}" hidden>
+  <div class="wrap prices">
+    <header class="view-head">
+      <p class="eyebrow">{{prices_eyebrow}}</p>
+      <h1 class="view-head__title" tabindex="-1">{{tab_prices}}</h1>
+      <p class="view-head__lede">{{prices_lede}}</p>
+      <p class="view-head__meta" id="prices-loaded"></p>
+    </header>
+    <p class="panel panel--note" id="prices-fresh"></p>
+    <div class="toolbar">
+      <div class="field">
+        <label for="p-search">{{prices_search}}</label>
+        <input id="p-search" type="search" placeholder="{{prices_search_hint}}" autocomplete="off" spellcheck="false">
+      </div>
+      <fieldset class="group">
+        <legend class="group__label">{{prices_filter}}</legend>
+        <div class="segmented" id="p-status"></div>
+      </fieldset>
+      <div class="field">
+        <label for="p-channel">{{prices_channel}}</label>
+        <select id="p-channel"><option value="">{{prices_channel_all}}</option></select>
+      </div>
+    </div>
+    <div class="register-wrap" role="region" aria-labelledby="prices-caption" tabindex="0">
+      <table class="register">
+        <caption id="prices-caption">{{prices_heading}}</caption>
+        <thead><tr id="prices-head"></tr></thead>
+        <tbody id="prices-rows"></tbody>
+      </table>
+    </div>
+    <p class="panel panel--empty" id="prices-none" hidden>{{prices_none}}</p>
+    <p class="register__count" id="prices-count" role="status"></p>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap"><p>{{footer}}</p></div>
+</footer>
+
+<div class="readout is-off" id="readout" hidden>
+  <div class="readout__inner wrap">
+    <p class="readout__kicker" id="readout-kicker"></p>
+    <p class="readout__route" id="readout-route"></p>
+    <p class="readout__value" id="readout-value"></p>
+    <p class="readout__runs" id="readout-runs"></p>
+    <button class="readout__btn" type="button" id="readout-btn">{{readout_show}}</button>
+  </div>
+</div>
+</body>
+</html>

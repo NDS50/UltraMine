@@ -1,5 +1,8 @@
 numpy>=1.24
 pandas>=2.0
 matplotlib>=3.7
+fastapi>=0.110
+uvicorn>=0.30
 streamlit>=1.42
 pytest>=7.0
+httpx>=0.27

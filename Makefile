@@ -4,7 +4,7 @@ PRICES  ?= data/price_list.csv
 PARAMS  ?= config/params_calibrated.json
 SURVEY  ?= data/asis_survey.csv
 
-.PHONY: install test demo splits calibrate evaluate sensitivity figures all synthetic-check cards reference
+.PHONY: install test demo demo-streamlit splits calibrate evaluate sensitivity figures all synthetic-check cards reference
 
 install:
 	pip install -r requirements.txt
@@ -12,7 +12,12 @@ install:
 test:
 	python -m pytest -q
 
+# The screen: http://localhost:8000 (works offline)
 demo:
+	python server.py
+
+# The earlier Streamlit screen, kept as a fallback: http://localhost:8501
+demo-streamlit:
 	streamlit run app.py
 
 splits:
