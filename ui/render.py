@@ -55,8 +55,7 @@ def verdict(rec) -> str:
         return (
             '<div class="um-verdict close" role="status">'
             f'<p class="stampline">{escape(T["verdict_close"])}</p>'
-            f'<p class="kicker">{T["verdict_leaning"]}</p>'
-            f'<p class="route">{label}</p>'
+            f'<p class="route"><small>{T["verdict_leaning"]}</small>{label}</p>'
             f'<p class="cap">{T["verdict_in_hand"]}</p>'
             f'<p class="value">{inr(best.p50)}</p>'
             f'<p class="cap">{rng}</p>{facts}</div>'
@@ -64,8 +63,7 @@ def verdict(rec) -> str:
     return (
         '<div class="um-verdict ok" role="status">'
         f'<div class="seal" aria-hidden="true">{T["verdict_seal"]}</div>'
-        f'<p class="kicker">{T["verdict_recommended"]}</p>'
-        f'<p class="route">{label}</p>'
+        f'<p class="route"><span class="um-sr">{T["verdict_recommended"]}: </span>{label}</p>'
         f'<p class="cap">{T["verdict_in_hand"]}</p>'
         f'<p class="value">{inr(best.p50)}</p>'
         f'<p class="cap">{rng}</p>{facts}</div>'
@@ -101,7 +99,8 @@ def ranges(rec) -> str:
             tag = f'<span class="tag">{T["route_lean_tag"] if rec.uncertain else T["route_best_tag"]}</span>'
         left, right, mid = pos(e.p10), pos(e.p90), pos(e.p50)
         width = max(right - left, 0.6)
-        label_left = min(max(mid, 4), 88)
+        # labels on the right half grow leftward from the mark, so they never run off a narrow screen
+        side = " flip" if mid > 50 else ""
         zero = f'<div class="um-zero" style="left:{pos(0):.2f}%" title="{T["zero"]}"></div>' if lo < 0 else ""
         rows.append(
             f'<div class="um-row {state}">'
@@ -110,7 +109,7 @@ def ranges(rec) -> str:
             f'{T["route_likely"]} {inr(e.p50)}, {T["route_high"]} {inr(e.p90)}">'
             f'{zero}<div class="um-bar" style="left:{left:.2f}%;width:{width:.2f}%"></div>'
             f'<div class="um-mark" style="left:{mid:.2f}%"></div>'
-            f'<div class="um-likely" style="left:{label_left:.2f}%">{inr(e.p50)}</div></div>'
+            f'<div class="um-likely{side}" style="left:{mid:.2f}%">{inr(e.p50)}</div></div>'
             f'<div class="um-ends"><span>{T["route_low"]} {inr(e.p10)}</span>'
             f'<span>{T["route_high"]} {inr(e.p90)}</span></div></div>'
         )

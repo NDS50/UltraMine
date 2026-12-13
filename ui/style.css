@@ -24,6 +24,8 @@
   --hand:"Courier Prime",ui-monospace,monospace;
   --display:"Rozha",Georgia,serif;
   --body:"Mukta",system-ui,sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.2 8.6c1.2 1 2.3 2.3 3.3 4 2-4.6 4.6-7.6 8.3-10' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* ---------- page: ruled paper with a red margin ---------- */
@@ -47,6 +49,9 @@ h1,h2,h3{font-family:var(--display)!important;font-weight:400!important;color:va
 h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!important}
 
 ::selection{background:#eee1ab}
+.stApp input, .stApp textarea{caret-color:var(--ink)}
+/* read by screen readers, hidden on screen (the seal says it visually) */
+.um-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px}
 
 /* custom scrollbar, pencil grey on paper */
@@ -83,13 +88,13 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 [data-testid="stButtonGroup"] > div[role]{flex-wrap:wrap;gap:6px}
 [data-testid="stButtonGroup"] button{
   border-radius:2px!important;border:1.5px solid var(--ink)!important;background:var(--paper)!important;color:var(--ink)!important;
-  font-size:1.02rem!important;min-height:2.6rem;transition:background .12s ease, transform .08s ease}
+  font-size:1.02rem!important;min-height:2.6rem;transition:background-color 160ms var(--ease-out), transform 160ms var(--ease-out)}
 [data-testid="stButtonGroup"] button:hover{background:var(--paper-deep)!important}
-[data-testid="stButtonGroup"] button:active{transform:translateY(1px)}
+[data-testid="stButtonGroup"] button:active{transform:scale(.97)}
 /* selected: filled ink plus a tick, so it still reads in black-and-white and without colour */
 [data-testid="stButtonGroup"] button[data-selected="true"]{background:var(--ink)!important;color:var(--paper)!important}
 [data-testid="stButtonGroup"] button[data-selected="true"] p{color:var(--paper)!important}
-[data-testid="stButtonGroup"] button[data-selected="true"] p::before{content:"✓ ";font-weight:700}
+[data-testid="stButtonGroup"] button[data-selected="true"] p::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.05em;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
 
 /* the repair channel choice is the finding we lead with: make it big */
 .st-key-channel [data-testid="stButtonGroup"] > div[role]{flex-wrap:wrap;gap:6px}
@@ -101,7 +106,8 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 /* plain buttons: ruled tickets */
 .stButton button, .stDownloadButton button{
   border-radius:2px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;
-  transition:background .12s ease, color .12s ease}
+  transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out)}
+.stButton button:active, .stDownloadButton button:active{transform:scale(.97)}
 .stButton button:hover, .stDownloadButton button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .stButton button:hover p, .stDownloadButton button:hover p{color:var(--paper)}
 .st-key-demos .stButton button{width:100%;text-align:left;justify-content:flex-start;min-height:4.1rem;
@@ -109,12 +115,12 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 .st-key-demos .stButton button:hover{background:var(--paper-deep);color:var(--ink);border-style:solid}
 .st-key-demos .stButton button:hover p{color:var(--ink)}
 .stApp .st-key-demos .stButton button p{font-size:.98rem;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
-.st-key-demos .stButton button strong{font-family:var(--hand);font-size:1.05rem}
+.st-key-demos .stButton button strong{font-size:1.08rem}
 
 /* tabs as index tabs on a register */
 .stTabs [role="tablist"]{gap:4px;border-bottom:2px solid var(--ink)}
 .stTabs [data-testid="stTab"]{background:var(--paper-deep);border:1.5px solid var(--ink);border-bottom:0;padding:6px 18px;border-radius:0;margin-bottom:-2px}
-.stApp .stTabs [data-testid="stTab"] p{font-family:var(--display);font-size:1.35rem;color:var(--ink)}
+.stApp .stTabs [data-testid="stTab"] p{font-family:var(--body);font-weight:700;font-size:1.15rem;color:var(--ink)}
 .stTabs [data-testid="stTab"][aria-selected="true"]{background:var(--paper);border-bottom:2px solid var(--paper)}
 .stTabs [data-testid="stTab"]::after, .stTabs [data-testid="stTab"]::before{display:none}
 
@@ -122,20 +128,20 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 .stApp .st-key-compare p{font-size:1.3rem;font-weight:700;color:var(--ink)}
 .st-key-compare{border-top:3px double var(--ink);padding-top:14px}
 [data-testid="stExpander"] details{border:1.5px solid var(--ink);border-radius:0;background:#fbf7ec}
-[data-testid="stExpander"] summary p{font-family:var(--display);font-size:1.25rem;color:var(--ink)}
+.stApp [data-testid="stExpander"] summary p{font-family:var(--body);font-weight:700;font-size:1.1rem;color:var(--ink)}
 
 /* ---------- the verdict ---------- */
 .um-verdict{position:relative;padding:18px 22px 20px;margin:6px 0 4px;background:#fbf7ec}
 .um-verdict.ok{border:4px double var(--ink)}
 .um-verdict.close{border:4px solid var(--stamp);
   background:repeating-linear-gradient(135deg,#fbf7ec 0 12px,#f6e4dd 12px 14px)}
-.um-verdict .kicker{font-family:var(--hand);font-weight:700;font-size:1.2rem;color:var(--ink);margin:0}
-.um-verdict.close .stampline{display:inline-block;font-family:var(--hand);font-weight:700;font-size:clamp(1.35rem,2.4vw,1.9rem);
+.um-verdict.close .stampline{display:inline-block;font-family:var(--hand);font-weight:700;font-size:1.75rem;
   color:var(--stamp);border:3px solid var(--stamp);padding:4px 12px;transform:rotate(-1.5deg);margin:0 0 10px;
   background:#fbf7ec;line-height:1.2}
-.um-verdict .route{font-family:var(--display);font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;color:var(--ink);margin:6px 0 10px}
+.um-verdict .route{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--ink);margin:4px 0 12px;padding-right:100px}
+.um-verdict .route small{display:block;font-family:var(--body);font-weight:700;font-size:1.15rem;color:var(--stamp);margin-bottom:2px}
 .um-verdict.close .route{color:var(--text)}
-.um-verdict .value{font-family:var(--display);font-size:clamp(3rem,6.6vw,5.4rem);line-height:.95;color:var(--ink);margin:2px 0}
+.um-verdict .value{font-family:var(--display);font-size:5rem;font-variant-numeric:lining-nums tabular-nums;line-height:.95;color:var(--ink);margin:2px 0}
 .um-verdict.close .value{color:var(--text)}
 .um-verdict .cap{font-size:1.05rem;color:var(--pencil);margin:0}
 .um-verdict .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;border-top:1px dotted #8a8470;padding-top:8px;font-size:1.08rem}
@@ -145,7 +151,16 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
   box-shadow:inset 0 0 0 4px #fbf7ec,inset 0 0 0 6px var(--ink);display:flex;align-items:center;justify-content:center;
   text-align:center;font-family:var(--hand);font-weight:700;font-size:.78rem;color:var(--ink);transform:rotate(-12deg);
   opacity:.85;line-height:1.1}
-@media (max-width:640px){.um-verdict.ok .seal{display:none}}
+@media (max-width:640px){
+  .um-verdict .route{font-size:2.4rem;padding-right:64px}
+  .um-verdict .value{font-size:3.4rem}
+  .um-verdict.close .stampline{font-size:1.35rem}
+  .um-verdict.ok .seal{width:62px;height:62px;font-size:.62rem;right:12px;top:12px}
+}
+@keyframes um-stamp{from{transform:scale(1.08) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-12deg);opacity:.85}}
+@keyframes um-stamp-flat{from{transform:scale(1.06) rotate(-1.5deg);opacity:0}to{transform:scale(1) rotate(-1.5deg);opacity:1}}
+.um-verdict.ok .seal{animation:um-stamp 220ms var(--ease-out) both}
+.um-verdict.close .stampline{animation:um-stamp-flat 220ms var(--ease-out) both}
 
 /* ---------- range chart: one scale, four routes ---------- */
 .um-ranges{margin:4px 0 4px}
@@ -158,14 +173,15 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 .um-row .sub{display:block;font-size:.92rem;color:var(--pencil);font-weight:400}
 .um-track{position:relative;height:46px;margin-top:14px}
 .um-zero{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--pencil)}
-.um-bar{position:absolute;top:13px;height:20px;border:1.5px solid var(--ink-soft);background:#dcdcef}
+.um-bar{position:absolute;top:13px;height:20px;border:1.5px solid var(--ink-soft);background:#d3dcea}
 .um-row.best .um-bar{background:var(--ink);border-color:var(--ink)}
 .um-row.lean .um-bar{background:repeating-linear-gradient(135deg,var(--stamp) 0 5px,#f6e4dd 5px 9px);border-color:var(--stamp)}
 .um-mark{position:absolute;top:4px;height:38px;width:0;border-left:3px solid var(--text)}
 .um-row.best .um-mark{border-color:#e9c23a}
-.um-likely{position:absolute;top:-2px;font-family:var(--hand);font-weight:700;font-size:1.25rem;color:var(--text);white-space:nowrap;
+.um-likely{position:absolute;top:-2px;font-variant-numeric:tabular-nums;font-family:var(--hand);font-weight:700;font-size:1.25rem;color:var(--text);white-space:nowrap;
   background:#fbf7ecdd;padding:0 4px;transform:translateY(-55%)}
-.um-ends{display:flex;justify-content:space-between;font-family:var(--hand);font-size:.92rem;color:var(--pencil);grid-column:2}
+.um-likely.flip{transform:translate(-100%,-55%)}
+.um-ends{display:flex;font-variant-numeric:tabular-nums;justify-content:space-between;font-family:var(--hand);font-size:.92rem;color:var(--pencil);grid-column:2}
 .um-row.none .um-track{display:flex;align-items:center;font-style:italic;color:var(--pencil);font-size:1.05rem;
   background:repeating-linear-gradient(135deg,transparent 0 8px,#00000010 8px 9px);padding-left:12px}
 @media (max-width:640px){
@@ -177,8 +193,8 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 /* ---------- why / notes ---------- */
 .um-why{margin:0;padding:0;list-style:none;counter-reset:w}
 .um-why li{position:relative;padding:6px 0 6px 30px;border-bottom:1px dotted #8a847088;font-size:1.1rem}
-.um-why li::before{content:"✓";position:absolute;left:4px;top:5px;font-family:var(--hand);font-weight:700;color:var(--ink)}
-.um-notes{margin:12px 0 0;padding:10px 14px;border-left:3px solid #9c9480;background:#f9f4e6;color:var(--pencil);font-size:.98rem}
+.um-why li::before{content:"";position:absolute;left:4px;top:.72em;width:1em;height:1em;background:var(--ink);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+.um-notes{margin:12px 0 0;padding:10px 14px;border:1.5px dashed #8a8470;background:#f9f4e6;color:var(--pencil);font-size:.98rem}
 .um-notes p{margin:2px 0;font-size:.98rem!important}
 
 /* ---------- channel comparison: three carbon copies ---------- */
@@ -187,7 +203,7 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 .um-copy.current{border-width:3px}
 .um-copy h4{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--ink);margin:0 0 6px;line-height:1.1}
 .um-copy .r{font-weight:700;font-size:1.15rem;margin:0}
-.um-copy .v{font-family:var(--display);font-size:2.3rem;color:var(--ink);line-height:1;margin:6px 0 2px}
+.um-copy .v{font-family:var(--display);font-size:2.3rem;font-variant-numeric:lining-nums tabular-nums;color:var(--ink);line-height:1;margin:6px 0 2px}
 .um-copy .c{font-size:.98rem;color:var(--pencil);margin:0}
 .um-copy.close{border-color:var(--stamp)}
 .um-copy.close .flag{display:inline-block;font-family:var(--hand);font-weight:700;color:var(--stamp);border:2px solid var(--stamp);
@@ -206,12 +222,12 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 
 .um-footer{margin-top:40px;border-top:3px double var(--ink);padding-top:8px;font-family:var(--hand);font-size:.95rem;color:var(--pencil)}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* printing straight from the browser: hide the controls, keep the slip */
 @media print{
   .stApp{background:#fff}
-  [data-testid="stSidebar"], header[data-testid="stHeader"], .stButton, .stDownloadButton, .stTabs [data-baseweb="tab-list"]{display:none!important}
+  [data-testid="stSidebar"], header[data-testid="stHeader"], .stButton, .stDownloadButton, .stTabs [role="tablist"]{display:none!important}
 }
 
 /* demo tickets read left to right at every width */
