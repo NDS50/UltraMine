@@ -97,8 +97,16 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 [data-testid="stButtonGroup"] button[data-selected="true"] p::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.05em;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
 
 /* the repair channel choice is the finding we lead with: make it big */
-.st-key-channel [data-testid="stButtonGroup"] > div[role]{flex-wrap:wrap;gap:6px}
-[data-testid="stButtonGroup"] button{min-height:3.3rem;font-size:1.2rem!important;padding:0 1.2rem!important}
+/* three equal blocks across the column, so no channel drops to a second row */
+.st-key-channel [data-testid="stButtonGroup"] > div[role]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st-key-channel [data-testid="stButtonGroup"] button{width:100%;height:auto;min-height:3.3rem;padding:.35rem .6rem!important;line-height:1.15}
+.stApp .st-key-channel [data-testid="stButtonGroup"] button p{white-space:normal;font-size:1.15rem;line-height:1.15}
+@media (max-width:640px){.stApp .st-key-channel [data-testid="stButtonGroup"] button p{font-size:1rem}}
+
+/* saved-phone cards in a row share a height */
+.st-key-demos [data-testid="stColumn"] > div, .st-key-demos [data-testid="stColumn"] .stButton,
+.st-key-demos [data-testid="stColumn"] [data-testid="stElementContainer"]{height:100%}
+.st-key-demos .stButton button{height:100%;align-items:flex-start}
 
 /* slider in ink */
 .stSlider [role="slider"]{background:var(--ink)!important;border-radius:0!important;box-shadow:none!important}

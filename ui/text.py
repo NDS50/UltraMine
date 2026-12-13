@@ -20,7 +20,6 @@ EN = {
     "tab_prices": "Where the prices come from",
 
     "demo_heading": "Saved phones",
-    "demo_help": "Load a saved phone in one tap.",
 
     "channel_heading": "Who will do the repair?",
     "channel_help": "The same repair can cost very different amounts depending on who does it.",

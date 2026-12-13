@@ -101,21 +101,26 @@ if placeholder:
 check_tab, prices_tab = st.tabs([T["tab_check"], T["tab_prices"]])
 
 with check_tab:
-    # ---------- saved phones and repair channel: one tap each ----------
-    if DEMO_CASES.exists():
-        cases = pd.read_csv(DEMO_CASES)
-        label(T["demo_heading"], T["demo_help"])
-        with st.container(key="demos"):
-            for col, (_, case) in zip(st.columns(len(cases)), cases.iterrows()):
-                col.button(f"**{case['title']}**  \n{case['note']}", key=f"case_{case['case_id']}",
-                           on_click=load_case, args=(case.to_dict(),), width="stretch")
-
-    label(T["channel_heading"], T["channel_help"])
-    channel = st.segmented_control(T["channel_heading"], CHANNELS, format_func=CHANNEL_LABELS.get,
-                                   key="channel", label_visibility="collapsed",
-                                   on_change=keep_choice, args=("channel", "local")) or "local"
-
+    # Inputs on the left and the answer on the right from the top of the page, so the answer is
+    # the first thing seen even on a 1366x768 projector (docs/FRONTEND_GUIDE.md section 4A).
     inputs, answer = st.columns([5, 7], gap="large")
+
+    # ---------- saved phones and repair channel: one tap each ----------
+    with inputs:
+        if DEMO_CASES.exists():
+            cases = pd.read_csv(DEMO_CASES)
+            label(T["demo_heading"])
+            with st.container(key="demos"):
+                # one columns block per row, so the two cards in a row share a height
+                for start in range(0, len(cases), 2):
+                    for col, (_, case) in zip(st.columns(2), cases.iloc[start:start + 2].iterrows()):
+                        col.button(f"**{case['title']}**  \n{case['note']}", key=f"case_{case['case_id']}",
+                                   on_click=load_case, args=(case.to_dict(),), width="stretch")
+
+        label(T["channel_heading"], T["channel_help"])
+        channel = st.segmented_control(T["channel_heading"], CHANNELS, format_func=CHANNEL_LABELS.get,
+                                       key="channel", label_visibility="collapsed",
+                                       on_change=keep_choice, args=("channel", "local")) or "local"
 
     # ---------- the phone, as a technician enters it at the counter ----------
     with inputs:
