@@ -1,0 +1,199 @@
+/* Views: home (the exhibition), check a phone (the tool) and where the prices come from (the register). */
+
+/* ---------- shared section rhythm ---------- */
+.section{padding-block:var(--s-8)}
+.section__head{display:grid;gap:var(--s-3);max-width:64ch}
+.section__title{font-family:var(--font-display);font-weight:400;font-size:var(--display-md);line-height:.95;color:var(--forest);text-wrap:balance}
+.section__lede{font-size:var(--text-lg);color:var(--ink-soft)}
+
+/* ---------- home: hero and the specimen drawing (moment 1: discovery) ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:var(--s-7);padding-block:var(--s-6) var(--s-8)}
+.hero__title{margin:var(--s-3) 0 var(--s-4);font-family:var(--font-display);font-weight:400;font-size:var(--display-lg);
+  line-height:.9;color:var(--forest);text-wrap:balance;outline:none}
+.hero__lede{max-width:56ch;font-size:var(--text-lg)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--s-6);padding-top:var(--s-6)}}
+
+.specimen{margin:0}
+.specimen__plate{position:relative;padding:var(--s-5) var(--s-4) var(--s-4);background:var(--cropmarks),var(--paper);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.specimen__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}
+.specimen__phone{width:100%;height:auto;overflow:visible}
+.specimen__labels{position:relative}
+.specimen__labels li{position:absolute;top:var(--y);transform:translateY(-50%);font-family:var(--font-mono);font-size:.72rem;
+  font-weight:600;line-height:1.15;letter-spacing:.06em;text-transform:uppercase}
+.specimen__labels--left li{right:.45rem;left:0;text-align:right}
+.specimen__labels--right li{left:.45rem;right:0}
+.specimen__branches{width:100%;height:2.2rem;overflow:visible}
+.specimen__routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.specimen__routes > li{margin-inline:.2rem}
+@media (max-width:420px){.specimen__labels li{font-size:.62rem;letter-spacing:.03em}.specimen__routes .tag{font-size:.72rem}}
+/* drawing strokes and fills used by both the hero and the condition drawing */
+.ph-fill{fill:var(--paper)}
+.ph-outline{fill:none;stroke:var(--forest);stroke-width:2.2}
+.ph-screen{fill:var(--edge);stroke:var(--forest);stroke-width:1}
+.ph-detail{fill:var(--forest)}
+.ph-xray{fill:none;stroke:var(--forest);stroke-width:1;stroke-dasharray:3.5 3;opacity:.75}
+.lead{fill:none;stroke:var(--ink);stroke-width:1}
+.lead-dot{fill:var(--ink)}
+.branch{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+/* the drawing draws itself once each time the home view opens */
+@media (prefers-reduced-motion:no-preference){
+  .specimen .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:um-draw var(--slow) var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+  .specimen .fade{opacity:0;animation:um-fade 420ms var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+}
+@keyframes um-draw{to{stroke-dashoffset:0}}
+@keyframes um-fade{to{opacity:1}}
+
+/* ---------- home: the four routes ---------- */
+.four__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-4);margin-top:var(--s-6)}
+@media (max-width:1100px){.four__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.four__list{grid-template-columns:minmax(0,1fr)}}
+.exhibit{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-5);background:var(--paper);border:1px solid var(--line);
+  border-top:4px solid var(--forest)}
+.exhibit__no{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;color:var(--ink-soft)}
+.exhibit__title{font-family:var(--font-display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--forest)}
+.exhibit__facts dt{margin-top:var(--s-3);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:var(--track-label);
+  text-transform:uppercase;color:var(--ink-soft)}
+.exhibit__facts dd{margin-top:.2rem;font-size:var(--text-sm)}
+
+/* ---------- home: how it works, with the exploded phone (moment 2: investigation) ---------- */
+.how__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:var(--s-7) var(--s-8)}
+@media (max-width:960px){.how__grid{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:var(--s-4);margin-top:var(--s-6)}
+.steps li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:var(--s-1) var(--s-3);padding-top:var(--s-4);border-top:1px solid var(--line)}
+.steps__no{grid-row:span 2;font-family:var(--font-mono);font-weight:600;color:var(--forest)}
+.steps h3{font-size:var(--text-lg);font-weight:700;line-height:1.3}
+.steps p{color:var(--ink-soft)}
+.explode{position:sticky;top:calc(var(--nav-h) + var(--s-5));margin:0}
+.explode__grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.explode__svg{width:100%;height:auto;overflow:visible}
+.explode__labels{position:relative}
+.explode__labels li{position:absolute;top:var(--y);left:.45rem;right:0;transform:translateY(-50%);font-family:var(--font-mono);
+  font-size:.74rem;font-weight:600;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+.slab{fill:var(--paper);stroke:var(--forest);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.slab-edge{fill:#CFC5B1;stroke:var(--forest);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.slab-hole{fill:var(--ivory);stroke:var(--forest);stroke-width:1;vector-effect:non-scaling-stroke}
+.slab-display{fill:var(--edge);stroke:var(--forest);stroke-width:.8;vector-effect:non-scaling-stroke}
+.slab-battery{fill:var(--lavender-wash);stroke:var(--forest);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.slab-board{fill:var(--forest-wash);stroke:var(--forest);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.slab-ink{fill:var(--forest)}
+.slab-lens{fill:var(--edge);stroke:var(--forest);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.explode .layer{transform:translateY(calc(var(--i) * 88px));transition:transform 900ms var(--ease-out) calc(var(--i) * 70ms)}
+.explode__labels li,.explode .layer .lead,.explode .layer .lead-dot{transition:opacity 420ms var(--ease-out) 650ms}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .explode:not(.is-in) .layer{transform:translateY(calc(var(--i) * 12px))}
+  .explode:not(.is-in) .explode__labels li,.explode:not(.is-in) .layer .lead,.explode:not(.is-in) .layer .lead-dot{opacity:0;transition-delay:0ms}
+}
+
+/* ---------- home: the main finding, on the dark page (moment 3: transformation) ---------- */
+.finding{position:relative;margin-block:var(--s-7);padding-block:var(--s-8);color:var(--ivory);background:var(--forest-deep)}
+.torn{position:absolute;left:0;width:100%;height:22px;fill:var(--forest-deep)}
+.torn--top{top:-21px}
+.torn--bottom{bottom:-21px;transform:scaleY(-1)}
+.finding .eyebrow{color:#B9BCAF}
+.finding .section__title{color:var(--ivory)}
+.finding .section__lede{color:#D9D5CA}
+.finding__plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin-top:var(--s-6);min-height:14rem}
+@media (max-width:900px){.finding__plates{grid-template-columns:minmax(0,1fr)}}
+.fplate{display:flex;flex-direction:column;gap:.2rem;padding:var(--s-5);border:1px solid rgb(243 235 221 / .35)}
+.fplate__channel{font-family:var(--font-display);font-size:var(--display-sm);line-height:1;color:var(--amber)}
+.fplate__cap{margin-top:var(--s-4);font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--track-label);
+  text-transform:uppercase;color:#B9BCAF}
+.fplate__value{font-family:var(--font-mono);font-weight:600;font-size:clamp(2.1rem,1.5rem + 2vw,3.1rem);line-height:1.05;
+  font-variant-numeric:tabular-nums}
+.fplate__range{font-family:var(--font-mono);font-size:var(--text-sm);color:#D9D5CA}
+.fplate__best{margin-top:auto;padding-top:var(--s-4);font-size:var(--text-sm)}
+.fplate__best span{display:block;margin-bottom:.2rem;padding-top:var(--s-3);border-top:1px dashed rgb(243 235 221 / .35);
+  font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--track-label);text-transform:uppercase;color:#B9BCAF}
+.finding__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-6)}
+.finding__more{max-width:62ch;color:#D9D5CA}
+.finding .panel{color:var(--ink)}
+
+/* ---------- home: honest by design, and the closing ---------- */
+.honest__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--s-7);margin-top:var(--s-6)}
+@media (max-width:760px){.honest__list{grid-template-columns:minmax(0,1fr)}}
+.honest__list li{padding-top:var(--s-4);border-top:var(--rule) solid var(--ink)}
+.honest__list h3{font-size:var(--text-xl);font-weight:700;line-height:1.2}
+.honest__list p{max-width:54ch;margin-top:var(--s-2);color:var(--ink-soft)}
+.honest__more{margin-top:var(--s-6);font-weight:600}
+.closing{display:grid;justify-items:start;gap:var(--s-4)}
+.closing__cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);width:100%;margin-block:var(--s-2) var(--s-3)}
+.closing__cases > li{display:flex}
+@media (max-width:900px){.closing__cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.closing__cases{grid-template-columns:minmax(0,1fr)}}
+
+/* sections ease in once as they reach the screen */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
+  .reveal.is-in{opacity:1;transform:none}
+}
+
+/* ---------- check a phone ---------- */
+.check{padding-block:var(--s-4) var(--s-7)}
+.check__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-5);
+  margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:var(--rule) solid var(--ink)}
+.check__title{font-family:var(--font-display);font-weight:400;font-size:var(--display-sm);line-height:1;color:var(--forest);outline:none}
+.check__lede{font-size:var(--text-sm);color:var(--ink-soft)}
+/* saved phones: one strip of catalogue cards across the top, so the channel and the answer start above the fold */
+.drawer{margin-bottom:var(--s-5)}
+.drawer__title{margin-bottom:var(--s-2);font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;
+  letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-soft)}
+.drawer .cases{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.drawer .cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){
+  .drawer .case__head{flex-direction:column;gap:0}
+  .drawer .case__note{white-space:normal}
+}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:var(--s-7)}
+@media (max-width:1024px){.tool{grid-template-columns:minmax(0,1fr)}}
+/* the condition drawing sits beside the first two choices; the rest run full width beneath */
+.checks{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;grid-template-areas:"screen diagram" "faults diagram" "board board" "battery battery";
+  align-items:start;gap:var(--s-4) var(--s-4)}
+.checks > .group + .group{margin-top:0}
+.checks__screen{grid-area:screen}
+.checks__faults{grid-area:faults}
+.checks__board{grid-area:board}
+.checks__battery{grid-area:battery}
+.checks__diagram{grid-area:diagram}
+@media (max-width:420px){
+  .checks{grid-template-columns:minmax(0,1fr);grid-template-areas:"diagram" "screen" "faults" "board" "battery"}
+  .checks__diagram{max-width:15rem}
+}
+
+/* ---------- where the prices come from ---------- */
+.prices{display:grid;gap:var(--s-5);padding-block:var(--s-6) var(--s-7)}
+.view-head{display:grid;gap:var(--s-3);max-width:72ch}
+.view-head__title{font-family:var(--font-display);font-weight:400;font-size:var(--display-md);line-height:.95;color:var(--forest);outline:none}
+.view-head__lede{font-size:var(--text-lg);color:var(--ink-soft)}
+.view-head__meta{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--ink-soft)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-4) var(--s-5)}
+.toolbar .field{flex:1 1 14rem;max-width:22rem}
+.register__count{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--ink-soft)}
+
+/* ---------- design-system page (/design-system) ---------- */
+.ds{display:grid;gap:var(--s-7);padding-block:var(--s-6) var(--s-8)}
+.ds__section{display:grid;gap:var(--s-3)}
+.ds__swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--s-3)}
+.ds__swatch{display:grid;gap:.15rem;padding:var(--s-3);background:var(--paper);border:1px solid var(--line);font-size:var(--text-sm)}
+.ds__chip{display:block;height:3.2rem;margin-bottom:var(--s-2);border:1px solid var(--line-strong)}
+.ds__ratio{font-size:var(--text-xs);color:var(--ink-soft)}
+.ds__type{display:grid;gap:var(--s-5)}
+.ds__display{font-family:var(--font-display);font-size:var(--display-md);line-height:1;color:var(--forest)}
+.ds__ui{font-size:var(--text-xl)}
+.ds__mono{font-family:var(--font-mono);font-weight:600;font-size:var(--text-xl)}
+.ds__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:start;gap:var(--s-5)}
+.ds__pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:start;gap:var(--s-6)}
+.ds__pair .eyebrow{margin-bottom:var(--s-3)}
+.ds__cases{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.ds__tags{max-width:40rem;margin-top:var(--s-4)}
+
+/* ---------- printing the answer from the browser: the answer, the banner, nothing else ---------- */
+@media print{
+  body{background:#fff}
+  .masthead,.skip-link,.readout,.footer,.tool__inputs,.check__lede,.actions,.plate .btn,.assume__control,.assume__meta,
+  .recyclers:not([open]),.view:not(.view--check){display:none!important}
+  .tool{display:block}
+  .placard,.plate,.instrument__row{box-shadow:none;break-inside:avoid}
+  .banner{background:#fff}
+}

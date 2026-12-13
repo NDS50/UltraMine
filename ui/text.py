@@ -131,9 +131,147 @@ EN = {
     "assume_help": "Not measured yet. These are placeholders until the shop survey gives real numbers, and "
                    "for a cracked screen the best route can change between 25% and 50%. Move a slider and "
                    "the same model runs again with your value.",
-    "assume_slider": "Buyers knock off for {fault}",
+    "assume_slider": "Buyers knock off for: {fault}",
     "assume_changed": "Using your values, not the placeholders. Say so if you show this result.",
     "footer": "UrbanMine. A transparent cost model: every number on this screen comes from the same model as the report card.",
+
+    # ---------- web app (server.py and web/): navigation and shared states ----------
+    "meta_description": "Puts a low, likely and high rupee value on four routes for one used or damaged phone, "
+                        "and says when the routes are too close to call. Works offline.",
+    "skip_link": "Skip to the content",
+    "nav_label": "Main",
+    "nav_how": "How it works",
+    "view_title": "{view} · UrbanMine",
+    "banner_tag": "Placeholder prices",
+    "noscript": "This page needs JavaScript switched on. Everything runs on this computer; nothing is sent anywhere.",
+
+    # ---------- web app: home ----------
+    "hero_eyebrow": "Used-phone value check · works offline",
+    "hero_title": "One damaged phone. Four ways to turn it into money.",
+    "hero_lede": (
+        "Describe the phone and its faults, and pick who would do the repair. UrbanMine puts a low, likely and high "
+        "rupee value on all four routes, says which leaves the most in your hand, and says so plainly when the "
+        "routes are too close to call."
+    ),
+    "hero_cta": "Check a phone",
+    "hero_cta_how": "How the numbers are made",
+    "hero_fig": "Fig. 1. One used phone, four possible routes. Marked: the parts the model prices.",
+    "fig_speaker": "Speaker and mic",
+    "fig_screen": "Screen",
+    "fig_back": "Back panel, behind",
+    "fig_camera": "Camera",
+    "fig_board": "Main board",
+    "fig_battery": "Battery",
+    "fig_port": "Charging port",
+
+    "four_eyebrow": "The four routes",
+    "four_title": "Every route gets a rupee value, not only repair",
+    "four_lede": "Each value is what you'd get in hand: parts, labour and handling are already taken off.",
+    "four_means": "What it means",
+    "four_valued": "How it's valued",
+    "repair_means": "Fix the faults, then sell it as a working phone.",
+    "repair_valued": "The repaired resale price if the repair works and the recycling value if it doesn't, weighed by "
+                     "the chance it works, minus parts, labour and handling.",
+    "asis_means": "Sell it as it is, at a discount for each fault.",
+    "asis_valued": "What a working one sells for second-hand, less a discount for each fault, minus handling.",
+    "parts_means": "Take it apart and sell the parts that still work.",
+    "parts_valued": "The used price of each working part times the share expected to test good, minus dismantling "
+                    "labour and handling.",
+    "recycle_means": "Hand it to a recycler authorised under the E-Waste (Management) Rules, 2022.",
+    "recycle_valued": "Weight times the recycler's rate per kilogram, minus handling. Often close to ₹0, and shown anyway.",
+
+    "how_eyebrow": "How the numbers are made",
+    "how_title": "A cost model you can read, run {n} times",
+    "how_lede": "No black box. The same sums price every phone; only the prices and the chances move between runs.",
+    "how_1_title": "Describe the phone",
+    "how_1_body": "Brand and model, age, launch price, what a working one sells for second-hand, weight, and every "
+                  "fault you find.",
+    "how_2_title": "Pick who repairs it",
+    "how_2_body": "Local repair shop, brand service centre or third-party repair chain. Each has its own part and "
+                  "labour prices.",
+    "how_3_title": "Price every route",
+    "how_3_body": "Parts, labour and handling come off each route, so every value is money in hand.",
+    "how_4_title": "Run {n} price scenarios",
+    "how_4_body": "In each run, prices move up or down by as much as {spread}% and the chance a repair works shifts a "
+                  "little. The spread of results gives the low, likely and high values.",
+    "how_5_title": "Rank, and admit doubt",
+    "how_5_body": "The route with the highest likely value is recommended. If it wins in fewer than {runs} of 100 "
+                  "runs, the answer is: too close to call, ask a technician.",
+    "how_6_title": "Explain",
+    "how_6_body": "Plain sentences say why, and price notes say where each price came from and how old it is.",
+    "how_fig": "Fig. 2. What parts recovery takes apart. Each part is priced on its own.",
+    "layer_screen": "Screen",
+    "layer_frame": "Frame, port, speaker",
+    "layer_board": "Main board, battery, camera",
+    "layer_back": "Back panel",
+
+    "finding_eyebrow": "The main finding",
+    "finding_title": "Who does the repair changes what a repair is worth",
+    "finding_lede": "Same phone, same fault: only the repair channel changes. Worked out just now by the same model "
+                    "for the saved {phone}.",
+    "finding_repair": "Repair and resell, likely",
+    "finding_range": "{low} to {high}",
+    "finding_best": "Best route at this channel",
+    "finding_open": "Open this phone in the tool",
+    "finding_more": "Move the as-is discount under Assumption, or try the other saved phones, to see when the "
+                    "recommended route itself changes.",
+
+    "honest_eyebrow": "Honest by design",
+    "honest_title": "It says what it doesn't know",
+    "honest_1_title": "Says when it's unsure",
+    "honest_1_body": "When the best route wins in fewer than {runs} of 100 runs, the answer reads “Too close to call. "
+                     "Ask a technician.”, in type as large as a confident answer.",
+    "honest_2_title": "Every price has a source and a date",
+    "honest_2_body": "Part, channel, model, source and quote date for every price in use. Old or undated quotes are "
+                     "marked.",
+    "honest_3_title": "Placeholder prices are labelled",
+    "honest_3_body": "Until the field price list is loaded, a banner says which prices are made up for testing, and "
+                     "so does the printed slip.",
+    "honest_4_title": "Nothing is hidden",
+    "honest_4_body": "All four routes are shown, even recycling at close to ₹0, and every value comes from the same "
+                     "model as the printed slip.",
+    "honest_link": "See where the prices come from",
+    "closing_title": "Start with a saved phone",
+    "closing_lede": "Four saved phones load in one tap, so nothing has to be typed.",
+
+    # ---------- web app: check a phone ----------
+    "check_lede": "Fill in the phone and its faults. The answer updates as you go.",
+    "case_no": "No. {n}",
+    "case_loaded": "Loaded: {title}.",
+    "field_range": "Use a number from {min} to {max}.",
+    "busy": "Updating…",
+    "stale": "Not updated: fix the highlighted field.",
+    "assume_base": "Placeholder: {pct}%",
+    "assume_reset": "Back to the placeholder",
+    "assume_custom_tag": "Uses your assumption values",
+    "compare_use": "Use this channel",
+    "condition_label": "Condition",
+    "condition_none": "No faults marked",
+    "diagram_label": "Drawing of the phone. Marked: {faults}.",
+    "fig_no_power": "No power",
+    "print_button": "Print this answer",
+    "readout_label": "Current answer",
+    "readout_show": "Show the answer",
+    "recyclers_cols": {
+        "name": "Recycler", "city": "City", "authorisation_ref": "Authorisation", "rate_inr_per_kg": "Rate (₹/kg)",
+        "pickup": "Pickup", "contact": "Contact", "verified_on": "Checked on",
+    },
+    "slip_assumed": "Your own as-is discounts were used, not the placeholders: {values}.",
+    "error_invalid_heading": "Check the phone details",
+    "error_invalid": "These need a value in range: {fields}.",
+    "error_offline_heading": "Can't reach the UrbanMine server",
+    "error_offline": "The page is open but the server isn't answering. Start it again with python server.py, then "
+                     "reload this page.",
+
+    # ---------- web app: where the prices come from ----------
+    "prices_eyebrow": "Provenance register",
+    "prices_lede": "Every price the model can use, with where it came from and when.",
+    "prices_search": "Search",
+    "prices_search_hint": "Part, model or source",
+    "prices_channel": "Channel",
+    "prices_channel_all": "All channels",
+    "prices_count": "Showing {shown} of {total} quotes.",
+    "prices_none": "No quotes match these filters.",
 }
 
 T = EN
