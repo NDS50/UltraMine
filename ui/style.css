@@ -103,6 +103,8 @@ h3{font-size:1.85rem!important;line-height:1.1!important;margin-bottom:.15rem!im
 .stApp .st-key-channel [data-testid="stButtonGroup"] button p{white-space:normal;font-size:1.15rem;line-height:1.15}
 @media (max-width:640px){.stApp .st-key-channel [data-testid="stButtonGroup"] button p{font-size:1rem}}
 
+/* saved-phone cards: two side by side only when each gets 220px, otherwise one per row */
+.st-key-demos [data-testid="stColumn"]{min-width:220px}
 /* saved-phone cards in a row share a height */
 .st-key-demos [data-testid="stColumn"] > div, .st-key-demos [data-testid="stColumn"] .stButton,
 .st-key-demos [data-testid="stColumn"] [data-testid="stElementContainer"]{height:100%}
