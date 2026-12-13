@@ -11,6 +11,7 @@ Research question: *can a transparent, cost-aware decision model estimate used-p
 | Need | Go to |
 |---|---|
 | Plain-language explainer with a worked example and next steps (open in a browser) | [docs/explainer.html](docs/explainer.html) |
+| The screen: how it's built, its design system and what's done | [docs/app/](docs/app/PROJECT_CONTEXT.md) |
 | Does the project meet every competition rule and criterion? | [docs/00_REQUIREMENTS_MAP.md](docs/00_REQUIREMENTS_MAP.md) |
 | Problem, objectives, hypotheses | [docs/01_PROBLEM_STATEMENT.md](docs/01_PROBLEM_STATEMENT.md) |
 | What exists already and the gap | [docs/02_RELATED_WORK.md](docs/02_RELATED_WORK.md) |
@@ -45,8 +46,9 @@ Compared against B1 (fifty-percent repair rule), B2 (questionnaire buyback price
 
 ```bash
 pip install -r requirements.txt
-make test              # 47 tests (model and screen)
-make demo              # Streamlit app, works offline
+make test              # 64 tests (model, web app, Streamlit fallback)
+make demo              # the screen at http://localhost:8000, works offline
+make demo-streamlit    # the earlier Streamlit screen, kept as a fallback
 make synthetic-check   # whole pipeline on invented data (results meaningless)
 make cards             # print the 20 scenario cards for technicians
 make reference         # published brand and chain prices as price-list rows
@@ -69,7 +71,10 @@ make reference         # published brand and chain prices as price-list rows
 ## Repository layout
 
 ```
-app.py                         demo: enter checks, see four routes, reasons, recyclers, download a card
+server.py                      the screen's local server: serves web/ and puts recommend() behind a small API
+web/                           the screen: one page (home, check a phone, prices) and /design-system
+ui/text.py                     every piece of screen text; ui/render.py rupee formatting and the slip
+app.py                         the earlier Streamlit screen, kept as a fallback
 urbanmine/
   schema.py                    data columns, parsing, price list (with scaling for sensitivity)
   model.py                     route values, simulation, recommendation, explanation
@@ -100,7 +105,9 @@ data/                          templates, placeholder prices, synthetic sample, 
 data/reference/                published brand, chain and scrap prices (8 Dec 2026)
 data/price_list_reference.csv  those prices as price-list rows (the app adds them until real prices exist)
 docs/                          everything the competition asks for (see Contents)
-tests/test_model.py            unit tests
+docs/app/                      the screen: context, architecture, design system, journeys, status, decisions, testing
+static/fonts/                  bundled fonts (offline) with their licences
+tests/                         model tests, web-app tests, Streamlit smoke tests
 .github/workflows/tests.yml    runs the tests on every push
 Makefile                       common commands
 ```
