@@ -9,6 +9,7 @@ server.py  (FastAPI on 127.0.0.1:8000, one process)
    ├─ GET  /design-system     web/design-system.html, the component playground
    ├─ GET  /assets/…          web/assets: css/ and js/ (no build step)
    ├─ GET  /static/fonts/…    bundled woff2 fonts and their licences
+   ├─ GET  /static/vendor/…   GSAP, ScrollTrigger and Lenis for the motion layer, with their licences
    ├─ GET  /api/bootstrap     text, choices, saved phones, recyclers, brand and model list
    ├─ POST /api/recommend     the answer for one phone, plus the same phone at all three channels
    ├─ POST /api/slip          the customer slip (?format=html or txt) as a download
@@ -28,11 +29,13 @@ shows only what the server returns, and the server shapes it with the same helpe
 | `server.py` | The app: loads prices and settings, validates the phone, calls `recommend()`, shapes the answer, serves the page |
 | `web/index.html` | The page: home, check a phone and the price register, with the hand-drawn SVGs |
 | `web/design-system.html` | Tokens and every component, drawn with live model answers |
-| `web/assets/css/` | `tokens.css` (colour, type, space, fonts), `base.css`, `components.css`, `views.css` |
+| `web/assets/css/` | `tokens.css` (colour, type, space, fonts), `base.css`, `components.css`, `views.css`, `motion.css` (the motion layer, all under `html.fx`) |
 | `web/assets/js/main.js` | Switches views by the address after `#`, starts each view |
 | `web/assets/js/check.js` | The tool: inputs, the condition drawing, requests, the answer, the pinned readout |
 | `web/assets/js/render.js` | Components shared with the design-system page: placard, range chart, plates, notes |
 | `web/assets/js/home.js`, `prices.js` | Home (live main finding, saved phones) and the price register (search and filters) |
+| `web/assets/js/motion.js` | The motion layer: hero entrance and depth, scroll arrivals, the exploded phone, card tilt, button pull, smooth scrolling. Off with reduced motion |
+| `static/vendor/` | GSAP 3.13 and ScrollTrigger (GSAP standard licence, in each file's header) and Lenis 1.1 (MIT, `LICENSE-lenis.txt`), served locally |
 | `web/assets/js/api.js`, `dom.js`, `format.js` | Fetch helpers, DOM helpers (text only, never HTML), text placeholders |
 | `ui/text.py` | Every piece of screen text, for both screens. Marathi and Hindi go here later |
 | `ui/render.py` | `inr()`, `runs()`, `split_notes()`, the slip text and the printable slip (shared with Streamlit) |

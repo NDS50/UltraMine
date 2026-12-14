@@ -81,21 +81,39 @@ State never relies on colour alone, so it survives a black-and-white printout an
 
 ## Motion
 
-Three moments carry the story. Everything else is feedback under 260 ms.
+Three moments carry the story. Everything else is feedback. The CSS-only motion is the base. A motion layer
+(`web/assets/js/motion.js` and `web/assets/css/motion.css`, on GSAP, ScrollTrigger and Lenis from `static/vendor/`)
+adds depth and scroll on top when the device allows motion. Without the layer the page looks and works the same.
 
 1. **Discovery (home hero).** The specimen's outline and leader lines draw themselves, labels fade in, then the
-   four route tags appear. About 1.7 s, only when the home view opens. Pure CSS.
-2. **Investigation (how it works).** The isometric phone comes apart into screen, frame, board and back panel the
-   first time it scrolls into view. Labels appear once the layers have separated.
+   four route tags appear. About 1.7 s, each time the home view opens. Pure CSS. The layer adds the headline rising
+   word by word out of masks, then the lede and buttons; the plate settles in and floats 6 px. With a mouse or
+   trackpad the plate turns up to 6° toward the pointer, with the drawing, the branch lines and the tags at three
+   depths and a paper-white light behind it that follows. On scroll the plate travels faster than the copy.
+2. **Investigation (how it works).** The isometric phone comes apart into screen, frame, board and back panel, and
+   labels appear once the layers have separated. Without the layer this plays once when it scrolls into view. With
+   it, the separation follows the scroll: on wide screens the phone stays pinned beside the six steps and comes
+   apart as they're read, then its leader lines draw and the labels appear. Scrolling back reverses it.
 3. **Transformation (the tool).** When the recommended route or the too-close state changes, the placard's route
    and value settle in (260 ms). The range bars glide to their new positions, so the effect of a slider or a channel is
    visible as movement.
 
-- **Micro-interactions:** buttons scale to 0.97 on press; colour changes take 150 ms; hover effects exist only on
-  devices that can hover.
-- **Reduced motion:** with `prefers-reduced-motion`, every animation and transition is cut to 1 ms and the drawings
-  appear finished.
-- **No scroll-driven or parallax motion.** The demo is a single screen watched for two minutes.
+- **Arrivals (layer):** section headings, the route cards, the steps, the main-finding plates, the honesty notes and
+  the saved phones rise one by one as they reach the screen (ease-out, about 1.2 s, 0.08 to 0.12 s apart). The rules
+  above the route cards, the steps and the notes draw in from the left. Without the layer, sections fade up once.
+- **Masthead (layer, 721 px and wider, where it's sticky):** after 24 px of scroll the bar shortens by a fifth, the
+  wordmark scales to 84% and the bar turns frosted ivory. Only the bar's background moves, so nothing below shifts.
+- **Cards (layer, mouse or trackpad):** route cards, saved phones and main-finding plates tilt up to 6° toward the
+  pointer (saved phones 4°), lift 6 px and light up in forest wash where it rests (ivory on the dark section). Route
+  cards also get a glint along their forest rule.
+- **Buttons:** they scale to 0.97 on press; colour changes take 150 ms; hover effects exist only on devices that can
+  hover. The layer makes the hover colour rise from the base with one sheen pass, and with a mouse or trackpad the
+  button leans up to 7 px toward the pointer. On touch the fill shows at once on press.
+- **Scrolling (layer, mouse or trackpad):** smooth wheel scrolling, and a glide to a section within the open view.
+- **Phones and tablets:** no tilt, pull or smooth scrolling. The entrance, the arrivals, the exploded phone, a lighter
+  parallax and a light drifting slowly behind the plate remain.
+- **Reduced motion:** with `prefers-reduced-motion`, the layer doesn't start, every animation and transition is cut
+  to 1 ms and the drawings appear finished.
 
 ## Accessibility
 
