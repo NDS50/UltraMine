@@ -51,7 +51,9 @@ In the in-app browser at 1366×768, 768×1024 and 375×812:
 | ₹ in every font | Present in Bebas Neue, Inter and IBM Plex Mono |
 | Slips | Both downloads produced: text, and HTML with the font embedded |
 | Readable from five metres on a projector | **Not yet tested** |
-| Reduced motion | In the CSS; **not emulated** |
+| Reduced motion | Checked with reduced motion switched on: the motion layer stays off, nothing is hidden or moved, every section renders |
+| Motion layer (14 Dec) | Checked with motion allowed at 375, 768, 1024 and 1366 px: hero entrance and tilt, condensing masthead, arrivals, exploded phone, card tilt, button pull, glide to "How the numbers are made". Saved phones, channel buttons, prices search and filters still work. No console errors; crossing a breakpoint rebuilds the layer once |
+| Smoothness on a real phone | **Not yet measured.** The test browser was a hidden pane, so frame timing there meant nothing |
 | Screen recording on a USB stick | **Not yet made** |
 
 ## Before the demo

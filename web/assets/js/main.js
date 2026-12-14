@@ -6,11 +6,13 @@ import { fmt } from "./format.js";
 import { initHome, showHome } from "./home.js";
 import { initCheck, showCheck } from "./check.js";
 import { initPrices, showPrices } from "./prices.js";
+import { glideTo, initMotion, showMotion } from "./motion.js";
 
 const VIEWS = ["home", "check", "prices"];
 let T = null;
 let current = null;
 
+initMotion(parse().view);
 reveal();
 start();
 
@@ -46,6 +48,7 @@ function route() {
     if (link.dataset.nav === view) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  showMotion(view);
   const name = T?.page_title ?? "UrbanMine";
   document.title = view === "home" ? name : fmt(T?.view_title ?? "{view}", { view: viewEl.dataset.title });
   if (T) {
@@ -55,7 +58,7 @@ function route() {
   }
   const target = anchor ? document.getElementById(anchor) : null;
   if (target) {
-    target.scrollIntoView({ block: "start" });
+    if (view !== current || !glideTo(target)) target.scrollIntoView({ block: "start" }); // glide only within the open view
     target.querySelector("[tabindex='-1']")?.focus({ preventScroll: true });
   } else if (current !== null && view !== current) {
     scrollTo(0, 0);

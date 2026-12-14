@@ -162,3 +162,5 @@ def test_fonts_and_assets_are_served_locally(client):
         response = client.get(f"/static/fonts/{font}.woff2")
         assert response.status_code == 200 and response.content[:4] == b"wOF2"
     assert client.get("/assets/js/main.js").status_code == 200
+    for script in ("gsap.min.js", "ScrollTrigger.min.js", "lenis.min.js"):  # the motion layer's libraries
+        assert client.get(f"/static/vendor/{script}").status_code == 200

@@ -5,6 +5,7 @@ import { fmt } from "./format.js";
 import { postJSON } from "./api.js";
 import { caseCard } from "./render.js";
 import { openCase } from "./check.js";
+import { riseIn } from "./motion.js";
 
 let T;
 let example = null; // the saved phone the main finding is shown for
@@ -13,6 +14,7 @@ let loaded = false;
 export function initHome(boot) {
   T = boot.text;
   $("#closing-cases").replaceChildren(...boot.cases.map((c, i) => h("li", {}, caseCard(c, i, T, () => open(c.id)))));
+  riseIn($("#closing-cases").children, "case");
   // The iPhone shows the channel effect most plainly; any phone with a fault will do if it's gone.
   example = boot.cases.find((c) => c.id === "iphone_cracked") ?? boot.cases.find((c) => c.phone.screen !== "ok") ?? boot.cases[0];
   if (example) {
@@ -51,6 +53,7 @@ async function loadFinding() {
         h("p", { class: "fplate__best" }, h("span", {}, T.finding_best),
           `${c.uncertain ? `${T.verdict_close} ${T.verdict_leaning}: ` : ""}${c.best_label} · ${fmt(T.verdict_runs, { n: c.wins })}`),
       ])));
+    riseIn(list.children, "plate");
   } catch (err) {
     loaded = false; // try again next time the page opens
     list.replaceChildren(h("li", { class: "panel panel--error" }, h("p", {}, err.offline ? T.error_offline : err.message)));

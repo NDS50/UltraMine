@@ -21,6 +21,7 @@ docs/FRONTEND_GUIDE.md are marked; the guide itself is unchanged.
 | 14 | 13 Dec | A readout bar pins the current answer to the bottom whenever the placard is off screen | Implementation | On phones and long pages the answer stays visible while editing |
 | 15 | 13 Dec | Home's main finding shows the saved iPhone 13's repair value at each channel, computed live | Implementation | At placeholder settings it's the clearest true statement; the flip itself needs an assumption, which the tool shows openly |
 | 16 | 13 Dec | Slider labels read "Buyers knock off for: {fault}" | Implementation | The model's labels ("does not power on") read badly without the colon. Also changes the Streamlit label |
+| 17 | 14 Dec | **A motion layer on GSAP, ScrollTrigger and Lenis**, bundled in `static/vendor/`: the hero entrance and depth, scroll arrivals, parallax, the exploded phone following the scroll, card tilt and button pull. *Replaces decision 7* | Team lead, after approving a preview | The screen felt flat. The libraries are local files, so it still works offline; the layer is off with reduced motion and lighter on phones, and the page works the same without it |
 
 ## Open
 
