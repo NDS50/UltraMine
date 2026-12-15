@@ -197,3 +197,9 @@
   .placard,.plate,.instrument__row{box-shadow:none;break-inside:avoid}
   .banner{background:#fff}
 }
+
+/* ---------- check a phone: the photo check, before the condition checks ---------- */
+.photo{display:grid;gap:var(--s-3)}
+.photo .block__help{margin-bottom:0}
+.photo__slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+@media (max-width:640px){.photo__slots{grid-template-columns:minmax(0,1fr)}}

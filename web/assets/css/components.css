@@ -396,3 +396,62 @@ body.has-readout{padding-bottom:4.5rem}
 /* ---------- footer ---------- */
 .footer{margin-top:var(--s-8);padding-block:var(--s-5);border-top:var(--rule) solid var(--ink);font-family:var(--font-mono);
   font-size:var(--text-xs);color:var(--ink-soft)}
+
+/* ---------- photo check: photos suggest the visible damage, the person confirms it ---------- */
+.photo__optional{margin-left:.7em;font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;
+  letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-soft);vertical-align:.45em}
+.shot{display:grid;align-content:start;gap:var(--s-2);min-width:0}
+.shot__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-2)}
+.shot__title{font-size:var(--text-md);font-weight:700}
+.shot__frame{display:grid;justify-items:center;align-content:center;gap:var(--s-2);min-height:10rem;padding:var(--s-2);
+  background:var(--paper);border:var(--rule) dashed var(--line-strong);border-radius:var(--radius);cursor:pointer;
+  transition:border-color var(--fast) var(--ease-out),background-color var(--fast) var(--ease-out)}
+.shot.has-photo .shot__frame{border-style:solid;cursor:default}
+.shot.is-marking .shot__frame{border-color:var(--forest)}
+.shot__frame.is-over{border-color:var(--forest);background:var(--forest-wash)}
+@media (hover:hover){.shot:not(.has-photo) .shot__frame:hover{border-color:var(--ink)}}
+.shot__empty{max-width:24ch;text-align:center;font-size:var(--text-sm);color:var(--ink-soft)}
+.shot__stage{position:relative;display:inline-block;max-width:100%;line-height:0}
+.shot__img{display:block;max-width:100%;max-height:22rem;width:auto;height:auto}
+.shot__boxes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.shot.is-marking .shot__boxes{pointer-events:auto;cursor:crosshair;touch-action:none}
+/* the sample is labelled on the photo itself, like the placeholder label */
+.shot__banner{justify-self:stretch;padding:.2rem .5rem;text-align:center;font-family:var(--font-mono);font-size:var(--text-xs);
+  font-weight:600;letter-spacing:var(--track-label);text-transform:uppercase;background:var(--pink);border:var(--rule) solid var(--ink)}
+.shot__guide{display:flex;flex-wrap:wrap;gap:.1rem var(--s-3);font-size:var(--text-xs);color:var(--ink-soft)}
+.shot__guide li::before{content:"· "}
+.shot__buttons{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.shot__marker{padding:var(--s-3);background:var(--paper);border:var(--rule) solid var(--forest);border-radius:var(--radius)}
+.shot__marker .field__help{margin-bottom:var(--s-2)}
+.shot__marker .actions{margin-top:var(--s-3)}
+.shot__marks li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2);padding:.3rem 0;
+  border-top:1px dotted var(--line-strong);font-size:var(--text-sm)}
+/* quality: a real measurement, so it reads as one */
+.qchip{padding:.05rem .45rem;font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;
+  color:var(--forest);background:var(--forest-wash);border:1px solid var(--forest)}
+.qchip.is-bad{color:var(--amber-ink);background:var(--amber-wash);border-color:var(--amber-ink)}
+/* boxes: a photo check result in forest, unsure in amber, your own marks dashed in ink, the sample in pink */
+.box__frame{fill:none;stroke:var(--forest);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.box__chip{fill:var(--forest)}
+.box__text{fill:var(--paper);font-family:var(--font-mono);font-weight:600}
+.box--unsure .box__frame{stroke:var(--amber-ink)}
+.box--unsure .box__chip{fill:var(--amber-wash);stroke:var(--amber-ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.box--unsure .box__text{fill:var(--amber-ink)}
+.box--manual .box__frame{stroke:var(--ink);stroke-dasharray:7 5}
+.box--manual .box__chip{fill:var(--paper);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.box--manual .box__text{fill:var(--ink)}
+.box--sample .box__frame{stroke:var(--ink);stroke-dasharray:2 4}
+.box--sample .box__chip{fill:var(--pink)}
+.box--sample .box__text{fill:var(--ink)}
+.box--draft .box__frame{fill:rgb(225 231 221 / .35);stroke-dasharray:6 4}
+.photo__status{font-size:var(--text-sm);font-weight:600}
+.photo__status:empty,.photo__notes:empty{display:none}
+.photo__notes{font-size:var(--text-sm);color:var(--ink-soft)}
+.photo__suggest{display:grid;gap:var(--s-2);padding:var(--s-4);background:var(--paper);border:var(--rule) solid var(--forest);border-radius:var(--radius)}
+.photo__suggest-title{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;letter-spacing:var(--track-label);
+  text-transform:uppercase;color:var(--forest)}
+.photo__from{font-size:var(--text-xs);color:var(--ink-soft)}
+.photo__from:empty{display:none}
+.photo__fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem var(--s-4)}
+.photo__fields dt{font-weight:600}
+.photo__cannot{font-size:var(--text-sm)}

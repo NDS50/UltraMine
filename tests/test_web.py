@@ -157,6 +157,23 @@ def test_prices_register_lists_every_row_with_a_status(client):
     assert {r["status"] for r in body["rows"]} <= {"ok", "old", "undated"}
 
 
+def test_photo_check_sample_is_labelled_and_never_claims_a_confidence(client):
+    import json
+
+    from ui.text import T
+
+    sample = json.loads((ROOT / "web" / "assets" / "data" / "sample_annotation.json").read_text(encoding="utf-8"))
+    assert sample["source"] == "sample"
+    for d in sample["detections"]:
+        assert d["label"] in {"screen_crack", "display_dark", "back_crack", "camera_lens_crack"}
+        assert d["image"] in {"front", "back"} and d["confidence"] is None
+        x1, y1, x2, y2 = d["box"]
+        assert 0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1
+    assert T["photo"]["sample_banner"] == "Sample annotation, not model output"
+    assert client.get("/assets/js/photo.js").status_code == 200
+    assert 'id="photo-check"' in client.get("/").text
+
+
 def test_fonts_and_assets_are_served_locally(client):
     for font in ("BebasNeue-400-latin", "Inter-400-700-latin", "IBMPlexMono-600-latin"):
         response = client.get(f"/static/fonts/{font}.woff2")

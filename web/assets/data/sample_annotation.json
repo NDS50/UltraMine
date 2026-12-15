@@ -1,0 +1,12 @@
+{
+  "_note": "Demo only, shown under the banner 'Sample annotation, not model output'. Pair it with the team's own photo of a cracked phone saved as web/assets/img/sample_cracked_front.jpg, and redraw the box to match that photo. Confidence is null on purpose: no model produced this.",
+  "source": "sample",
+  "model_version": null,
+  "quality": {},
+  "detections": [
+    {"image": "front", "label": "screen_crack", "confidence": null, "box": [0.22, 0.28, 0.78, 0.66]}
+  ],
+  "suggested": {"screen": "cracked_glass", "faults": []},
+  "evidence": "sufficient",
+  "notes": ["Water damage, board and port cannot be seen in a photo. Check them by hand."]
+}

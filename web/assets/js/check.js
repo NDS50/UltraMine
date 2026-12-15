@@ -4,6 +4,7 @@ import { $, $$, h, text, reducedMotion } from "./dom.js";
 import { fmt, inr } from "./format.js";
 import { Problem, downloadSlip, postJSON } from "./api.js";
 import * as R from "./render.js";
+import { initPhotoCheck } from "./photo.js";
 
 const STORE = "urbanmine.phone";
 const state = { phone: null, discounts: {} };
@@ -16,6 +17,7 @@ let controller = null;
 let last = null; // the last result on screen
 let placardInView = true;
 let active = false;
+let photo = null; // the photo check, for resetting it when another phone loads
 
 export function initCheck(bootstrap) {
   boot = bootstrap;
@@ -30,6 +32,11 @@ export function initCheck(bootstrap) {
   wireAnswer();
   $("#brands").replaceChildren(...[...new Set(boot.catalog.map((r) => r.brand))].map((b) => h("option", { value: b })));
   R.renderRecyclers($("#recyclers-body"), boot.recyclers);
+  // the photo check writes accepted fields into state.phone; the form then redraws and asks for a new answer
+  photo = initPhotoCheck(state, () => {
+    sync();
+    changed(0);
+  }, T);
   sync();
   run();
 }
@@ -47,6 +54,7 @@ export function openCase(id) {
 }
 
 function loadCase(item) {
+  photo?.reset(); // a new phone: its photos and boxes go
   state.phone = structuredClone(item.phone);
   state.discounts = {}; // each saved phone starts from the placeholder discounts, as in app.py
   sync();

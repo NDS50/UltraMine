@@ -43,6 +43,18 @@ export async function postJSON(url, body, signal) {
   return response.json();
 }
 
+/** Send a form (the photo check's photos) and read JSON back; gives up after `timeout` milliseconds. */
+export async function postForm(url, form, timeout) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await send(url, { method: "POST", headers: { Accept: "application/json" }, body: form, signal: controller.signal });
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Ask the server for the customer slip and hand it to the browser as a download. */
 export async function downloadSlip(phone, format) {
   const response = await send(`/api/slip?format=${format}`, {
